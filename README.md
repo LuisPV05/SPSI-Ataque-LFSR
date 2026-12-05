@@ -3,7 +3,8 @@
 Desarrollo de cada bloque: qué buscar, qué hacer y qué entregar
 Todas las referencias son a los apuntes que me pasaste (capítulo 7, sección 7.1 a 7.4 y 7.9). Casi toda la información ya está ahí, así que el trabajo es entenderla, reformularla con vuestras palabras y demostrarla con código.
 
-El projecto seguira la siguiente estructura: [Estructura](https://github.com/LuisPV05/SPSI-Ataque-LFSR/blob/main/EstructuraSPSI.png)
+El projecto seguira la siguiente estructura: 
+![Estructura](https://github.com/LuisPV05/SPSI-Ataque-LFSR/blob/main/EstructuraSPSI.png)
 
 
 ## Bloque 1. Introducción y motivación (A)
