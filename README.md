@@ -4,7 +4,7 @@ Desarrollo de cada bloque: qué buscar, qué hacer y qué entregar
 Todas las referencias son a los apuntes que me pasaste (capítulo 7, sección 7.1 a 7.4 y 7.9). Casi toda la información ya está ahí, así que el trabajo es entenderla, reformularla con vuestras palabras y demostrarla con código.
 
 
-##Bloque 1. Introducción y motivación (A)
+## Bloque 1. Introducción y motivación (A)
 Qué hay que contar
 - Qué es un cifrado en flujo: se combina el mensaje con una secuencia cifrante mediante XOR, c = m ⊕ k y m = c ⊕ k.
 - Por qué descifrar es lo mismo que cifrar: (m ⊕ k) ⊕ k = m.
@@ -16,7 +16,7 @@ Qué hacer: preparad un mini-ejemplo de XOR con 8 bits para enseñar en pantalla
 Entregable: 1/2 página en la memoria y 1 diapositiva con la fórmula y el objetivo.
 
 
-##Bloque 2. Qué es un LFSR (B)
+## Bloque 2. Qué es un LFSR (B)
 Qué hay que contar
 - Un LFSR es una fila de L celdas de un bit; en cada paso sale un bit, se desplazan las demás y entra uno nuevo calculado con XOR de algunas celdas.
 - Definición formal: polinomio de conexión C(D) = 1 + c₁D + … + c_L D^L y estado inicial. La regla es s_j = c₁s_{j-1} ⊕ … ⊕ c_L s_{j-L}.
@@ -27,7 +27,7 @@ Qué hacer: dibujad un esquema del registro con las celdas y las conexiones (en 
 Entregable: 1 página con el esquema, la definición y la tabla de estados del ejemplo.
 
 
-##Bloque 3. Propiedades del LFSR (C)
+## Bloque 3. Propiedades del LFSR (C)
 Qué hay que contar
 - El periodo es como mucho 2^L − 1 porque el estado nulo no se puede alcanzar (Lema 7.3.1).
 - Polinomio primitivo = periodo máximo desde cualquier estado no nulo. Dar contraejemplos: 1 + D² + D⁴ = (1+D+D²)² tiene periodos 3 y 6.
@@ -38,7 +38,7 @@ Qué hacer: no demostréis los teoremas, comprobadlos con código (contar unos, 
 Entregable: 1,5 páginas con los resultados y una tabla o gráfica de rachas.
 
 
-##Bloque 4. La debilidad: linealidad y complejidad lineal (A)
+## Bloque 4. La debilidad: linealidad y complejidad lineal (A)
 Qué hay que contar
 - Qué es la complejidad lineal L(s): la longitud del LFSR más corto que genera una sucesión.
 - Dos ejemplos de contraste: una sucesión regular (110110110…) tiene complejidad 2, y una aleatoria tiene complejidad cercana a la mitad de su longitud.
@@ -49,7 +49,7 @@ Qué hacer: generad bits aleatorios, calculad su perfil de complejidad lineal y 
 Entregable: 1,5 páginas con la gráfica y la explicación.
 
 
-##Bloque 5. El algoritmo de Berlekamp-Massey (B)
+## Bloque 5. El algoritmo de Berlekamp-Massey (B)
 Qué hay que contar
 - El algoritmo recorre la sucesión bit a bit y mantiene un LFSR ⟨C, L⟩ que genera lo leído hasta ahora.
 - En cada paso calcula la discrepancia d = s_n ⊕ c₁s_{n-1} ⊕ … ⊕ c_L s_{n-L}: 0 si acierta, 1 si falla.
@@ -60,7 +60,7 @@ Qué hacer: escribid el algoritmo en pseudocódigo con vuestras palabras y luego
 Entregable: 2 páginas con pseudocódigo, explicación de las variables y la idea de la corrección.
 
 
-##Bloque 6. Garantías teóricas (C)
+## Bloque 6. Garantías teóricas (C)
 Qué hay que contar
 - Lema de Massey: si un LFSR falla, cualquier LFSR que genere lo anterior más ese bit necesita longitud al menos n+1−L.
 - Teorema 7.4.2: tras procesar n bits, el algoritmo da exactamente la complejidad lineal L_n (es óptimo).
@@ -70,7 +70,7 @@ Qué hacer: no copiéis las demostraciones. Explicad con palabras el argumento d
 Entregable: 1 página.
 
 
-##Bloque 7. Ejemplo a mano (A)
+## Bloque 7. Ejemplo a mano (A)
 Qué hay que contar
 - Aplicar el algoritmo a 100110100100 y rellenar la tabla (n, s_n, d, C(D), L).
 - Resultado: C(D) = 1 + D² + D⁵ con L = 5, hallado tras 10 = 2·5 bits.
@@ -80,8 +80,8 @@ Dónde buscar: Ejemplo 7.4.2 y su tabla en la sección 7.4.
 Qué hacer: replicad la tabla con vuestro propio código usando el parámetro traza de berlekamp_massey. Comparad vuestra salida con la del apunte: si coinciden, la implementación es correcta. Podéis hacer también el Ejercicio 7.4.1 (10111100010011, resultado 1+D³+D⁴) como segundo ejemplo.
 Entregable: 1 página con la tabla.
 
-
-##Bloque 8. El ataque completo (B)
+ 
+## Bloque 8. El ataque completo (B)
 Es el corazón del trabajo.
 Pasos de la demo
 1. Elegir un LFSR de longitud 16 con polinomio primitivo y un estado inicial secreto (la clave).
@@ -97,7 +97,7 @@ Qué hacer también
 Entregable: 2 páginas con código resumido, capturas de salida y tabla con "bits conocidos → ¿éxito?".
 
 
-##Bloque 9. Conclusiones y defensas (C)
+## Bloque 9. Conclusiones y defensas (C)
 Qué hay que contar
 - Un LFSR solo es completamente inseguro, aunque supere los postulados de Golomb y tenga periodo máximo.
 - Alargar L no soluciona nada: con L = 128 bastan 256 bits conocidos.
@@ -106,7 +106,7 @@ Qué hay que contar
 - Referencia al ataque con texto llano conocido: en la práctica, las cabeceras fijas de ficheros o protocolos dan esos bits.
 Dónde buscar: sección 7.5 (Geffe), 7.6 (A5/1), Ejemplo 7.4.5 y la conclusión de la sección 7.4.
 
-##Entregable: 1 página con las conclusiones y una breve reflexión personal.
+## Entregable: 1 página con las conclusiones y una breve reflexión personal.
 Cómo organizar el trabajo de búsqueda (consejos prácticos)
 1. Leed todos la sección 7.1 a 7.4 entera antes de repartiros nada; son unas 14 páginas y os dará el hilo común.
 2. Cada uno resume en 5-6 líneas lo que va a explicar y lo comparte, para detectar solapamientos.
