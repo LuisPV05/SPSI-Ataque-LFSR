@@ -1,4 +1,47 @@
 % !TeX root = ../main.tex
 
-\section{Título del Bloque 7}
-Contenido inicial del bloque 7.
+\section{Ejemplo a mano}
+
+Para ver el algoritmo de Berlekamp-Massey en funcionamiento lo aplicamos a la sucesión de 12 bits 100110100100, que genera un LFSR de longitud 5. El algoritmo empieza con $C(D) = B(D) = 1$, $L = 0$ y $m = 1$, y en cada paso $n$ calcula la discrepancia $d = s_n \oplus c_1 s_{n-1} \oplus \dots \oplus c_L s_{n-L}$. Si $d = 0$, el LFSR acierta, no cambia nada y $m$ aumenta en uno. Si $d = 1$, se corrige el polinomio con $C(D) \leftarrow C(D) + D^m B(D)$. Además, si $2L \le n$, la longitud pasa a $n+1-L$, el polinomio anterior a la corrección se guarda como $B(D)$ y $m$ vuelve a 1. Si $2L > n$, la longitud no cambia y $m$ aumenta en uno. La tabla recoge $C(D)$ y $L$ después de cada paso, y coincide fila por fila con la del Ejemplo 7.4.2 de los apuntes.
+
+\begin{center}
+\small
+\begin{tabular}{rccll}
+\hline
+$n$ & $s_n$ & $d$ & $C(D)$ & $L$ \\
+\hline
+0 & 1 & 1 & $1 + D$ & 1 \\
+1 & 0 & 1 & $1$ & 1 \\
+2 & 0 & 0 & $1$ & 1 \\
+3 & 1 & 1 & $1 + D^3$ & 3 \\
+4 & 1 & 1 & $1 + D + D^3$ & 3 \\
+5 & 0 & 1 & $1 + D + D^2 + D^3$ & 3 \\
+6 & 1 & 1 & $1 + D + D^2$ & 4 \\
+7 & 0 & 1 & $1 + D^3 + D^4$ & 4 \\
+8 & 0 & 1 & $1 + D^2 + D^5$ & 5 \\
+9 & 1 & 0 & $1 + D^2 + D^5$ & 5 \\
+10 & 0 & 0 & $1 + D^2 + D^5$ & 5 \\
+11 & 0 & 0 & $1 + D^2 + D^5$ & 5 \\
+\hline
+\end{tabular}
+\end{center}
+
+El resultado es $C(D) = 1 + D^2 + D^5$ con $L = 5$, es decir, el LFSR que cumple $s_j = s_{j-2} \oplus s_{j-5}$. Conviene detenerse en cuatro pasos. En $n = 0$ aparece el primer 1, la discrepancia es 1 y, como $2L = 0 \le 0$, el polinomio pasa a ser $1 + D$ y la longitud salta a 1. En $n = 1$ la discrepancia vuelve a ser 1, pero ahora $2L = 2 > 1$: se corrige $C$ sumando $D \cdot 1$, con lo que los dos términos en $D$ se cancelan y queda $C = 1$, y la longitud no cambia. En $n = 3$ se tiene $C = 1$, $L = 1$, $m = 3$ y $d = 1$. Como $2 \cdot 1 \le 3$, el polinomio pasa a ser $1 + D^3$ y la longitud a $3 + 1 - 1 = 3$.
+
+El paso $n = 7$ es el que mejor enseña por qué funciona la corrección. Hasta ese momento los bits leídos son $s_0, \dots, s_7 = 1, 0, 0, 1, 1, 0, 1, 0$, el polinomio actual es $C = 1 + D + D^2$ con $L = 4$, y el guardado es $B = 1 + D + D^2 + D^3$, que es el que había antes del cambio de longitud del paso 6, con $m = 1$. La discrepancia es $d = s_7 \oplus s_6 \oplus s_5 = 0 \oplus 1 \oplus 0 = 1$. Sumamos $D \cdot B = D + D^2 + D^3 + D^4$ y queda $C + D \cdot B = 1 + D^3 + D^4$, el polinomio de la tabla. Como $2L = 8 > 7$, la longitud sigue siendo 4. La razón de que la suma funcione está en las discrepancias de cada polinomio en las posiciones $j = 4, \dots, 7$. La discrepancia de $D \cdot B$ en $j$ es la de $B$ en $j - 1$, y $B$ fallaba en la posición 6, de modo que $D \cdot B$ falla en la 7, justo donde falla $C$. Los dos fallos se cancelan ($1 \oplus 1 = 0$) y los aciertos anteriores se conservan ($0 \oplus 0 = 0$).
+
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Posición $j$ & 4 & 5 & 6 & 7 \\
+\hline
+Discrepancia de $C$ & 0 & 0 & 0 & 1 \\
+Discrepancia de $D \cdot B$ & 0 & 0 & 0 & 1 \\
+Discrepancia de $C + D \cdot B$ & 0 & 0 & 0 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+Falta comprobar que los bits siguientes no cambian el LFSR. El registro $C(D) = 1 + D^2 + D^5$ con estado inicial 10011 genera la secuencia 1001101001000010101110110001111, de periodo 31, cuyos 12 primeros bits son los del ejemplo. Al aplicarle el algoritmo, devuelve el mismo polinomio y todas las discrepancias son 0 a partir de $n = 9$. El Corolario 7.4.3 de los apuntes garantiza que, tras leer $2L = 10$ bits de una secuencia generada por un LFSR de longitud 5, el algoritmo ya no cambia. En la tabla se ve que el polinomio correcto aparece en realidad tras leer 9 bits, en $n = 8$, y que el décimo bit solo lo confirma, así que 10 es la cota que asegura el corolario y no el momento exacto del último cambio.
+
+Como segundo ejemplo, la sucesión 10111100010011 del ejercicio 7.4.1, tomada de García Miranda, da $L = 4$ y $C(D) = 1 + D^3 + D^4$, es decir, $s_j = s_{j-3} \oplus s_{j-4}$. El último cambio ocurre en $n = 7$, con 8 bits leídos, y con ese registro y los cuatro primeros bits (1011) se regeneran los 14 bits de la sucesión.
