@@ -22,7 +22,11 @@
 
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
   numbers=left,numberstyle=\tiny\color{gray},keywordstyle=\color{blue!60!black},
-  commentstyle=\color{green!40!black},showstringspaces=false,language=Python}
+  commentstyle=\color{green!40!black},showstringspaces=false,language=Python,
+  inputencoding=utf8,extendedchars=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1}
 
 \title{Título de la Memoria del Proyecto}
 \author{Integrante 1 \and Integrante 2 \and Integrante 3}
@@ -44,5 +48,9 @@
 \input{bloques/07_bloque7}
 \input{bloques/08_bloque8}
 \input{bloques/09_bloque9}
+
+\newpage
+\appendix
+\input{bloques/10_apendice}
 
 \end{document}

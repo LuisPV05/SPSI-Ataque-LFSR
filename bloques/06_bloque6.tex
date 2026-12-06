@@ -1,4 +1,105 @@
 % !TeX root = ../main.tex
 
-\section{Título del Bloque 6}
-Contenido inicial del bloque 6.
+\section{Garantías teóricas del algoritmo}
+
+El algoritmo de Berlekamp--Massey (bloque anterior) reconstruye un LFSR bit a bit. Para convertirlo en un ataque necesitamos tres garantías: que es \emph{óptimo} (encuentra el LFSR más corto), que cuando se equivoca \emph{crece lo mínimo} y, sobre todo, que \emph{basta con $2L$ bits} para fijar el LFSR. Aquí resumimos los resultados de los apuntes (Lema 7.4.1, Teorema 7.4.2 y Corolario 7.4.3) y los comprobamos con código.
+
+\subsection{Un solo bit puede disparar la complejidad lineal}
+
+Recordemos que la complejidad lineal $L_n$ de $s_0,\dots,s_{n-1}$ es la longitud del LFSR más corto que los genera. Como un LFSR de longitud $L$ no impone condición a sus primeros $L$ bits, siempre $L_n\le n$. El Ejemplo 7.4.1 muestra que esta cota se alcanza: la sucesión $0\dots01$ de $n$ bits tiene complejidad lineal exactamente $n$, porque cualquier LFSR más corto predeciría un $0$ en la última posición (todos los bits anteriores son nulos) y el bit real es $1$. Es decir, la complejidad puede estar en $0$ durante mucho tiempo y saltar de golpe al máximo con un único bit (Figura~\ref{fig:b6a}).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.97\textwidth}
+\begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\footnotesize]
+== 1. Ejemplo 7.4.1: 0...01 de n bits ==
+n   : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+L_n : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+\end{lstlisting}
+\end{minipage}
+\caption{Complejidad lineal de $0\dots01$ (Ejemplo 7.4.1 de los apuntes).}\label{fig:b6a}
+\end{figure}
+
+\subsection{Lema de Massey: cuando falla, crece lo mínimo}
+
+\begin{lema}[Massey, Lema 7.4.1 de los apuntes]
+Sea $\langle C,L\rangle$ un LFSR que genera $s_0,\dots,s_{n-1}$ pero no $s_0,\dots,s_n$. Entonces todo LFSR que genere $s_0,\dots,s_n$ tiene longitud al menos $n+1-L$.
+\end{lema}
+
+\noindent\emph{Idea de la demostración.} Supongamos que existe un LFSR $\langle C',L'\rangle$ con $L'\le n-L$ que genera $s_0,\dots,s_n$. El LFSR $\langle C,L\rangle$ predice $s_n$ como una suma de bits anteriores $s_{n-i}$; sustituyendo cada uno de ellos por la fórmula de $\langle C',L'\rangle$ (que es válida porque $n-i\ge L'$) y reordenando las sumas, resulta que $\langle C,L\rangle$ predice \emph{correctamente} $s_n$, en contra de la hipótesis. Por tanto $L'\ge n+1-L$.
+
+\medskip
+Este lema es la razón del salto de longitud $L\leftarrow n+1-L$ del algoritmo: cuando falla, no puede quedarse en $L$ y tampoco necesita crecer más de lo que el lema obliga. Con el programa, sobre 20\,000 sucesiones aleatorias, cada uno de los fallos observados cumple la cota y la nueva longitud es exactamente $\max(L_n,\,n+1-L_n)$ (Figura~\ref{fig:b6c}).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.97\textwidth}
+\begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\footnotesize]
+== 3. Lema de Massey: si falla, L_(n+1) >= n+1-L_n ==
+Fallos observados: 109974
+Cumplen la cota L_(n+1) >= n+1-L_n: 109974
+Cumplen L_(n+1) = max(L_n, n+1-L_n): 109974
+\end{lstlisting}
+\end{minipage}
+\caption{Comprobación del Lema de Massey sobre 20\,000 sucesiones aleatorias de 12 bits.}\label{fig:b6c}
+\end{figure}
+
+\subsection{Optimalidad del algoritmo}
+
+\begin{teorema}[Teorema 7.4.2 de los apuntes]
+Tras procesar los $n$ primeros bits, el LFSR $\langle C,L\rangle$ del algoritmo los genera y $L$ es su complejidad lineal $L_n$.
+\end{teorema}
+
+\noindent\emph{Idea de la demostración.} Se razona por inducción sobre $n$. Cuando la discrepancia es $d=0$, el LFSR actual ya acierta y no se toca. Cuando $d=1$, se corrige $C\leftarrow C+D^mB$, donde $B$ es el polinomio guardado, que falló en la posición justo anterior al desplazamiento $m$: la discrepancia de una suma de polinomios es la suma de las discrepancias, así que los dos fallos se cancelan en la posición $n$ ($1\oplus1=0$) y los aciertos anteriores se conservan ($0\oplus0=0$). La nueva longitud es $\max(L,\,n+1-L)$, que por el Lema de Massey es la mínima posible.
+
+\medskip
+Como comprobación, comparamos el algoritmo con una búsqueda exhaustiva del LFSR más corto: coinciden en todas las sucesiones de 6 y de 8 bits (Figura~\ref{fig:b6b}).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.97\textwidth}
+\begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\footnotesize]
+== 2. Optimalidad (Teorema 7.4.2): B-M frente a fuerza bruta ==
+Sucesiones de 6 bits: 64; L de B-M = L minimo en 64
+Sucesiones de 8 bits: 256; L de B-M = L minimo en 256
+
+\end{lstlisting}
+\end{minipage}
+\caption{Algoritmo de Berlekamp--Massey frente a búsqueda exhaustiva del LFSR más corto.}\label{fig:b6b}
+\end{figure}
+
+\subsection{El Corolario de los $2L$ bits}
+
+Este es el resultado que justifica el ataque.
+
+\begin{teorema}[Corolario 7.4.3 de los apuntes]
+Si una sucesión infinita la genera un LFSR de longitud $L$, el algoritmo de Berlekamp--Massey, tras leer $2L$ bits, ha encontrado un LFSR de longitud a lo sumo $L$ que genera la sucesión entera, y ya no lo cambia.
+\end{teorema}
+
+\noindent\emph{Argumento con nuestras palabras.} Como el LFSR real tiene longitud $L$ y genera cualquier tramo inicial, siempre se cumple $L_n\le L$. Supongamos que el algoritmo fallara en un bit $n\ge2L$. Entonces su longitud pasaría a ser
+\[
+ L_{n+1}=\max(L_n,\,n+1-L_n)\;\ge\; n+1-L_n\;\ge\; 2L+1-L = L+1,
+\]
+lo cual contradice $L_{n+1}\le L$. Luego a partir del bit $2L$ el algoritmo no vuelve a equivocarse: el LFSR encontrado acierta todos los bits siguientes.
+
+\medskip
+Lo comprobamos generando LFSR aleatorios (con $c_L=1$ y estado inicial no nulo) de longitud $4$, $8$, $12$ y $16$, y registrando en qué posición ocurre el \emph{último} fallo del algoritmo. En todas las pruebas ocurre en el bit de índice $2L-1$ como muy tarde (el bit número $2L$), nunca después, y la longitud final nunca supera $L$ (Figura~\ref{fig:b6d}). La cota es además \emph{ajustada}: el máximo observado coincide exactamente con $2L-1$.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.97\textwidth}
+\begin{lstlisting}[language={},numbers=none,basicstyle=\ttfamily\footnotesize]
+== 4. Corolario 7.4.3: ultimo fallo antes del bit 2L ==
+ L | pruebas | ultimo fallo (max) | cota 2L-1 | L final <= L
+ 4 |   300   |          7         |      7    | True
+ 8 |   300   |         15         |     15    | True
+12 |   300   |         23         |     23    | True
+16 |   300   |         31         |     31    | True
+\end{lstlisting}
+\end{minipage}
+\caption{Instante del último fallo de Berlekamp--Massey con LFSR aleatorios de longitud $L$ (índices desde 0).}\label{fig:b6d}
+\end{figure}
+
+\subsection{Consecuencia para el ataque}
+
+Si el atacante conoce $2L$ bits consecutivos de la secuencia cifrante, el algoritmo le devuelve el LFSR completo y, con él, toda la secuencia. Esos bits se obtienen haciendo la o exclusiva de un fragmento de texto llano conocido (una cabecera fija, un saludo\dots) con su texto cifrado. Para $L=16$ bastan $32$ bits, es decir, \textbf{4 caracteres ASCII}; y aunque el registro fuera de $L=128$ bits bastarían $256$ bits, \textbf{32 caracteres}. La longitud del registro apenas protege: el coste del ataque crece solo linealmente con $L$. En el bloque 8 aplicamos estos resultados para recuperar un mensaje completo y comprobamos qué ocurre si se dispone de menos de $2L$ bits.

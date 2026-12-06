@@ -1,0 +1,19 @@
+== 1. Ejemplo 7.4.1: 0...01 de n bits ==
+n   : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+L_n : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+== 2. Optimalidad (Teorema 7.4.2): B-M frente a fuerza bruta ==
+Sucesiones de 6 bits: 64; L de B-M = L minimo en 64
+Sucesiones de 8 bits: 256; L de B-M = L minimo en 256
+
+== 3. Lema de Massey: si falla, L_(n+1) >= n+1-L_n ==
+Fallos observados: 109974
+Cumplen la cota L_(n+1) >= n+1-L_n: 109974
+Cumplen L_(n+1) = max(L_n, n+1-L_n): 109974
+
+== 4. Corolario 7.4.3: ultimo fallo antes del bit 2L ==
+ L | pruebas | ultimo fallo (max) | cota 2L-1 | L final <= L
+ 4 |   300   |          7         |      7    | True
+ 8 |   300   |         15         |     15    | True
+12 |   300   |         23         |     23    | True
+16 |   300   |         31         |     31    | True
