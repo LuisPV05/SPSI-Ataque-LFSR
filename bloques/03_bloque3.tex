@@ -1,4 +1,99 @@
 % !TeX root = ../main.tex
 
-\section{Título del Bloque 3}
-Contenido inicial del bloque 3.
+\section{Propiedades de un LFSR}
+
+Un LFSR de longitud $L$ con polinomio de conexión $C(D)=1+c_1D+\dots+c_LD^L$ ($c_L=1$) y estado inicial $\langle s_0,\dots,s_{L-1}\rangle$ genera $s_j = c_1 s_{j-1}\xor c_2 s_{j-2}\xor\dots\xor c_L s_{j-L}$ ($j\ge L$). Para entender \emph{por qué parece una buena fuente de secuencia cifrante}, estudiamos su periodo, los polinomios de periodo máximo y sus propiedades estadísticas usando como ejemplo guía $C(D)=1+D+D^4$ ($s_j=s_{j-1}\xor s_{j-4}$) desde $1000$, que produce $100011110101100\,100011\dots$ (periodo 15).
+
+\subsection{El periodo y el estado nulo}
+
+\begin{lema}[Lema 7.3.1 de los apuntes]
+Sea un LFSR de longitud $L$ con $c_L=1$. Su sucesión es periódica. Si el estado inicial es nulo, la sucesión es nula; si no lo es, ningún estado posterior es nulo y el periodo es, como mucho, $2^L-1$.
+\end{lema}
+
+\noindent\emph{Idea de la demostración.} Al haber $2^L$ estados posibles y ser determinista, la sucesión acaba repitiéndose. Como $c_L=1$, dado $\langle s_{j+1},\dots,s_{j+L}\rangle$ se despeja $s_j$, luego la transición entre estados es biyectiva: el estado nulo solo procede de sí mismo y nunca se alcanza desde un estado no nulo, dejando a lo sumo $2^L-1$ estados por periodo. Con $L=4$, nuestro ejemplo recorre exactamente los $2^4-1=15$ estados no nulos.
+
+\subsection{Polinomios primitivos}
+
+\begin{definicion}
+Un polinomio $C(D)$ de grado $L$ es \emph{primitivo} si es irreducible y el menor $t\ge1$ tal que $C(D)$ divide a $1+D^t$ es $t=2^L-1$.
+\end{definicion}
+
+\begin{teorema}[Teorema 7.3.6 de los apuntes]
+Para un LFSR de longitud $L$ con $c_L=1$ son equivalentes: (1) el periodo es $2^L-1$ desde todo estado inicial no nulo; (2) el periodo es $2^L-1$ desde algún estado inicial; (3) $C(D)$ es primitivo.
+\end{teorema}
+
+Una sucesión de periodo máximo se llama \emph{m-sucesión}. Alcanzarlo depende solo de $C(D)$, como muestra la Tabla~\ref{tab:primitivos} al probar con el programa los tres polinomios de grado 4 desde \emph{todos} los estados no nulos: con $1+D^2+D^4$, desde $1000$ sale $100010100010\dots$ (periodo 6) y desde $1101$ sale $110110110110\dots$ (periodo 3); el segundo es irreducible pero divide a $1+D^5$ (periodo 5), probando que \emph{irreducible no basta}. Para $L=16$ se toma un polinomio primitivo tabulado (Observación 7.3.1), obteniendo periodo $2^{16}-1=65535$.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{llc}
+\toprule
+Polinomio $C(D)$ & Tipo & Periodos obtenidos \\
+\midrule
+$1+D^2+D^4=(1+D+D^2)^2$ & reducible & 3 y 6 (según estado inicial) \\
+$1+D+D^2+D^3+D^4$ & irreducible, no primitivo & 5 \\
+$1+D+D^4$ & \textbf{primitivo} & \textbf{15} \\
+\bottomrule
+\end{tabular}
+\caption{Periodos de tres LFSR de longitud 4 desde todos los estados iniciales no nulos.}
+\label{tab:primitivos}
+\end{table}
+
+\subsection{Propiedades de una m-sucesión y postulados de Golomb}
+
+Por el Teorema 7.3.2, toda m-sucesión de longitud $L\ge2$ y periodo $N=2^L-1$ cumple: \textbf{(1)} cada bloque no nulo de $L$ bits aparece exactamente una vez por periodo; \textbf{(2)} contiene $2^{L-1}$ unos y $2^{L-1}-1$ ceros; \textbf{(3)} su suma ($\xor$) con un desplazamiento suyo es otro desplazamiento de la sucesión; y \textbf{(4)} la distancia de Hamming entre un periodo y cualquier desplazamiento circular es $2^{L-1}$.
+
+Así, toda m-sucesión cumple los \textbf{tres postulados de Golomb} de pseudoaleatoriedad (siendo una \emph{racha} un tramo máximo de bits iguales en lectura circular): \textbf{G1.} unos y ceros difieren a lo sumo en 1; \textbf{G2.} si hay $R$ rachas, para cada $j\ge1$ con $2^j\le R$ hay al menos $R/2^j$ rachas de longitud $j$, repartidas por igual entre unos y ceros (salvo, a lo sumo, una); \textbf{G3.} la distancia de Hamming con cualquier desplazamiento circular es constante. El Teorema 7.3.3 prueba que una m-sucesión tiene $2^{L-1}$ rachas: $2^{L-j-2}$ de unos y otras tantas de ceros de longitud $j$ ($1\le j\le L-2$), una de ceros de longitud $L-1$ y una de unos de longitud $L$. Para $L=4$ ($100011110101100$), el programa verifica 8 unos y 7 ceros (G1), periodo 15 desde los 15 estados no nulos, 15 bloques distintos sin $0000$, distancia de Hamming igual a $8=2^3$ en los 14 desplazamientos (G3) y las 8 rachas de la Tabla~\ref{tab:rachas} y la Figura~\ref{fig:rachas} (G2).
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{cccc}
+\toprule
+Longitud & Rachas de unos & Rachas de ceros & Mínimo exigido por G2 ($R/2^j$, $R=8$) \\
+\midrule
+1 & 2 & 2 & 4 \\
+2 & 1 & 1 & 2 \\
+3 & 0 & 1 & 1 \\
+4 & 1 & 0 & --- \\
+\midrule
+\textbf{Total} & 4 & 4 & 8 rachas \\
+\bottomrule
+\end{tabular}
+\caption{Distribución circular de rachas en el periodo $100011110101100$.}
+\label{tab:rachas}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=0.48cm,font=\footnotesize]
+  \def\bits{1,0,0,0,1,1,1,1,0,1,0,1,1,0,0}
+  \foreach \b [count=\i from 0] in \bits {
+    \ifnum\b=1 \def\col{blue!25}\else\def\col{orange!25}\fi
+    \draw[fill=\col] (\i,0) rectangle (\i+1,1);
+    \node at (\i+.5,.5) {\b};
+  }
+  \foreach \s/\l [count=\k from 1] in {0/1,1/3,4/4,8/1,9/1,10/1,11/2,13/2} {
+    \draw[thick,decorate,decoration={brace,mirror,amplitude=2.5pt}]
+      (\s+.05,-.1) -- (\s+\l-.05,-.1) node[midway,below=2.5pt] {\l};
+  }
+  \node[anchor=east] at (-.2,.5) {$s_j$:};
+\end{tikzpicture}
+\caption{Periodo de $1+D+D^4$ con sus 8 rachas y longitudes (azul: unos; naranja: ceros).}
+\label{fig:rachas}
+\end{figure}
+
+\subsection{Comprobación experimental y conclusión del bloque}
+
+Las comprobaciones se realizaron en Python con las funciones siguientes (codificando $1+D+D^4$ como \texttt{c = [1, 0, 0, 1]}, \texttt{inicio = [1, 0, 0, 0]}, y rotando el periodo para no partir rachas en los extremos):
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,aboveskip=4pt,belowskip=4pt]
+def lfsr(c, inicio, n):
+    s = list(inicio)
+    while len(s) < n:
+        s.append(sum(ci * s[-i] for i, ci in enumerate(c, 1)) % 2)
+    return s[:n]
+def hamming(a, b):
+    return sum(x != y for x, y in zip(a, b))
+\end{lstlisting}
+
+En conclusión, un LFSR con polinomio primitivo alcanza periodo máximo, cumple los tres postulados de Golomb y es rápido y barato en hardware. Sin embargo, \textbf{parecer aleatorio no es serlo}: sus buenas propiedades estadísticas no impiden que la sucesión sea totalmente previsible por su linealidad. En el bloque 4 se mide esta debilidad con la \emph{complejidad lineal}, y en el bloque 5 se aplica Berlekamp--Massey para reconstruir el LFSR con solo $2L$ bits.
