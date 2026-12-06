@@ -1,4 +1,24 @@
 % !TeX root = ../main.tex
 
-\section{Título del Bloque 1}
-Contenido inicial del bloque 1.
+\section{Introducción y motivación}
+
+Un cifrado en flujo cifra el mensaje bit a bit combinándolo con una sucesión de bits, la secuencia cifrante $k_0, k_1, k_2, \dots$, mediante la o exclusiva (XOR). Cada bit del texto cifrado es $c_i = m_i \oplus k_i$ y cada bit del texto llano se recupera con $m_i = c_i \oplus k_i$. Descifrar es la misma operación que cifrar, porque $(m_i \oplus k_i) \oplus k_i = m_i$. Toda la seguridad queda en manos de la secuencia cifrante: tiene que ser imprevisible para quien no conoce la clave, y emisor y receptor deben poder producir exactamente la misma.
+
+Para ver la operación con números pequeños sirve un ejemplo de 8 bits. La letra H en ASCII es 01001000. Con la clave 10110010 se obtiene el texto cifrado 11111010, y al aplicar otra vez la misma clave sale de nuevo 01001000.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Mensaje $m$ (la letra H) & 01001000 \\
+Clave $k$ & 10110010 \\
+Cifrado $c = m \oplus k$ & 11111010 \\
+Descifrado $c \oplus k$ & 01001000 \\
+\hline
+\end{tabular}
+\end{center}
+
+El caso ideal es la libreta de un solo uso, que se asocia a Vernam y a Mauborgne (hacia 1917 y 1919): la clave es verdaderamente aleatoria, tan larga como el mensaje y se usa una sola vez. Shannon demostró en 1949 que con esas condiciones el cifrado tiene secreto perfecto, es decir, que ver el texto cifrado no cambia en nada lo que el atacante sabe del mensaje. Aquí basta con mencionar el resultado sin demostrarlo. Con la libreta, un mismo texto cifrado puede proceder de cualquier mensaje de su longitud: en el ejemplo de los apuntes, el cifrado de SI con la clave 1011011001110010 es también el cifrado de NO con otra clave igual de probable.
+
+La libreta casi no se usa porque exige una clave tan larga como el mensaje, que además hay que hacer llegar al receptor por un canal seguro, y si existiera ese canal se podría mandar el mensaje por él. Tampoco puede reutilizarse. Si dos mensajes se cifran con la misma clave, el XOR de los dos textos cifrados es el XOR de los dos textos llanos, $C_1 \oplus C_2 = M_1 \oplus M_2$, y la clave desaparece de la ecuación. Con los mensajes SI y NO del ejemplo, ese XOR vale 0001110100000110 y no hace falta conocer la clave para obtenerlo.
+
+En la práctica se sustituye la clave enorme por una secuencia que genera un algoritmo a partir de una clave corta. Se pierde el secreto perfecto, y la seguridad pasa a depender de que, sin conocer la clave, la secuencia no se pueda distinguir de una aleatoria. El generador más sencillo y barato de construir es el registro de desplazamiento con realimentación lineal (LFSR). El objetivo de este trabajo es mostrar que un LFSR usado solo no sirve para cifrar: si el atacante conoce los primeros caracteres del texto llano, puede reconstruir el registro con el algoritmo de Berlekamp-Massey y descifrar el resto del mensaje. El planteamiento sigue el capítulo 6 del \textit{Handbook of Applied Cryptography} (Menezes, van Oorschot y Vanstone, 1996) y el capítulo 7 de los apuntes de la asignatura.
