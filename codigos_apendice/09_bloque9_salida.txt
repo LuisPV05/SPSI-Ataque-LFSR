@@ -1,0 +1,14 @@
+== 1. Coincidencia de la salida z con cada LFSR (400 bits) ==
+z con x1: 0.520
+z con x2: 0.733
+z con x3: 0.772
+
+== 2. Complejidad lineal de la salida de Geffe ==
+L_n con n =   32 bits: 16
+L_n con n =  361 bits: 181
+
+== 3. Ataque por correlacion (400 bits de secuencia cifrante) ==
+x2: 2047 estados | mejor 0.733 | segundo 0.588 | media 0.500 | acierta: True
+x3: 8191 estados | mejor 0.772 | segundo 0.595 | media 0.500 | acierta: True
+Pruebas con correlacion: 127 + 2047 + 8191 = 10365
+Busqueda exhaustiva    : 127 * 2047 * 8191 = 2129406079
