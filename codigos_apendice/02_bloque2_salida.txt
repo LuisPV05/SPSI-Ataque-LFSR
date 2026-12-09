@@ -1,0 +1,21 @@
+== Ejemplo 7.3.1: C(D) = 1 + D + D^4, estado inicial 1000 ==
+Primeros 30 bits: 100011110101100100011110101100
+Un periodo (15 bits): 100011110101100
+
+Tabla de estados (pasos 0 a 15):
+Paso  0: 1000  (sale s_0 = 1)
+Paso  1: 0001  (sale s_1 = 0)
+Paso  2: 0011  (sale s_2 = 0)
+Paso  3: 0111  (sale s_3 = 0)
+Paso  4: 1111  (sale s_4 = 1)
+Paso  5: 1110  (sale s_5 = 1)
+Paso  6: 1101  (sale s_6 = 1)
+Paso  7: 1010  (sale s_7 = 1)
+Paso  8: 0101  (sale s_8 = 0)
+Paso  9: 1011  (sale s_9 = 1)
+Paso 10: 0110  (sale s_10 = 0)
+Paso 11: 1100  (sale s_11 = 1)
+Paso 12: 1001  (sale s_12 = 1)
+Paso 13: 0010  (sale s_13 = 0)
+Paso 14: 0100  (sale s_14 = 0)
+Paso 15: 1000  (sale s_15 = 1)

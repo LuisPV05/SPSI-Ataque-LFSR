@@ -1,0 +1,29 @@
+== 1. Verificacion de polinomio primitivo (L = 16) ==
+Polinomio real: C(D) = 1 + D^2 + D^3 + D^5 + D^16
+Periodo obtenido: 65535 (esperado 2^16 - 1 = 65535) -> Primitivo: True
+
+== 2. Cifrado del mensaje ==
+Mensaje (53 chars, 424 bits): Hola, nos vemos manana a las 10 en el punto acordado.
+Cifrado (hex, primeros 16 bytes): FCA546210A18A58C16071F68A0D606FA...
+
+== 3. Ataque con 2L = 32 bits conocidos ('Hola') ==
+L recuperada: 16
+C(D) recuperado: 1 + D^2 + D^3 + D^5 + D^16
+Coincide con C(D) real: True
+Mensaje recuperado: Hola, nos vemos manana a las 10 en el punto acordado.
+Descifrado exacto: True
+
+== 4. Ataque variando el numero de bits conocidos ==
+Bits | Chars | L_rec | Polinomio exacto | Exito | Inicio recuperado
+  16 |  2.00 |     8 | False            | False | Ho..F..8..4$...0...$4L....
+  20 |  2.50 |    10 | False            | False | Hol9.e".ba*2.........TS.6.
+  24 |  3.00 |    10 | False            | False | Hol9.e".ba*2.........TS.6.
+  28 |  3.50 |    16 | False            | False | Holl..>L...0JR".....W:;_..
+  30 |  3.75 |    16 | True             | True  | Hola, nos vemos manana a l
+  31 |  3.88 |    16 | True             | True  | Hola, nos vemos manana a l
+  32 |  4.00 |    16 | True             | True  | Hola, nos vemos manana a l
+
+== 5. Minimo de bits necesarios en la practica ==
+Minimo en este ejemplo concreto: 30 bits
+Sobre 500 claves aleatorias (L = 16): min = 21, max = 32, media = 31.34
+Distribucion (bits necesarios: numero de claves): {21: 1, 27: 1, 28: 6, 29: 9, 30: 43, 31: 176, 32: 264}

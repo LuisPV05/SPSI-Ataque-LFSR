@@ -1,4 +1,123 @@
 % !TeX root = ../main.tex
 
-\section{Título del Bloque 5}
-Contenido inicial del bloque 5.
+\section{El algoritmo de Berlekamp--Massey}
+
+En el bloque anterior vimos que la \emph{complejidad lineal} $L(s)$ mide la longitud del LFSR más corto capaz de generar una sucesión finita $s = \langle s_0, s_1, \dots, s_{N-1}\rangle$. El \textbf{algoritmo de Berlekamp--Massey} resuelve de forma eficiente el problema inverso: dada una sucesión de bits, construye paso a paso un LFSR $\langle C(D), L\rangle$ de longitud mínima que la reproduce exactamente.
+
+\subsection{Planteamiento y variables del algoritmo}
+
+El algoritmo procesa la sucesión bit a bit, desde $n = 0$ hasta $n = N-1$, manteniendo en todo momento un LFSR candidato $\langle C(D), L\rangle$ que genera correctamente el tramo ya leído $s_0, \dots, s_{n-1}$. Al leer el nuevo bit $s_n$, comprueba si el registro actual lo predice bien calculando su \textbf{discrepancia}:
+\[
+    d = s_n \xor c_1 s_{n-1} \xor c_2 s_{n-2} \xor \dots \xor c_L s_{n-L}.
+\]
+La discrepancia vale $d = 0$ si el LFSR acierta el bit $s_n$ a partir de los $L$ bits anteriores, y $d = 1$ si falla. En este último caso hay que corregir el polinomio $C(D)$ sin estropear los aciertos anteriores. Para lograrlo, el algoritmo mantiene únicamente dos variables auxiliares: un polinomio anterior guardado $B(D)$ y un contador de pasos $m$. La Tabla~\ref{tab:vars_bm} resume el papel de cada variable.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{llp{8.8cm}}
+\toprule
+Variable & Valor inicial & Significado durante la ejecución \\
+\midrule
+$C(D)$ & $1$ & Polinomio de conexión del LFSR actual, $1 + c_1 D + \dots + c_L D^L$ (se admite $c_L = 0$ en tramos intermedios). \\
+$L$ & $0$ & Longitud del LFSR actual (coincide en cada paso con $L_n$). \\
+$B(D)$ & $1$ & Polinomio de conexión que tenía el LFSR \emph{justo antes} del último cambio de longitud (por tanto, el último polinomio cuyo fallo obligó a aumentar $L$). \\
+$m$ & $1$ & Número de pasos transcurridos desde ese último cambio de longitud. \\
+$d$ & --- & Discrepancia en el paso $n$: $0$ si el LFSR acierta $s_n$, $1$ si falla. \\
+\bottomrule
+\end{tabular}
+\caption{Variables internas del algoritmo de Berlekamp--Massey y su inicialización.}
+\label{tab:vars_bm}
+\end{table}
+
+\subsection{Funcionamiento paso a paso y pseudocódigo}
+
+En cada iteración $n = 0, 1, \dots, N-1$ pueden darse tres situaciones según la discrepancia $d$ y la condición $2L \le n$:
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{Acierto ($d = 0$):} el LFSR actual ya genera $s_0, \dots, s_n$. No se modifica ni $C(D)$ ni $L$, y solo se incrementa $m \leftarrow m + 1$ porque ha pasado un paso más desde el último cambio de longitud.
+    \item \textbf{Fallo sin aumentar la longitud ($d = 1$ y $2L > n$):} el polinomio actual falla en $s_n$, pero la longitud $L$ ya es suficientemente grande como para absorber la corrección. Se actualiza $C(D) \leftarrow C(D) + D^m B(D)$, se mantienen $L$ y $B(D)$ sin cambios, y se incrementa $m \leftarrow m + 1$.
+    \item \textbf{Fallo con aumento de longitud ($d = 1$ y $2L \le n$):} la longitud actual es insuficiente y debe crecer hasta $L' = n + 1 - L$. Antes de sobrescribir $C(D)$, se guarda una copia temporal $T(D) \leftarrow C(D)$; después se corrige $C(D) \leftarrow C(D) + D^m B(D)$, se actualiza $L \leftarrow n + 1 - L$, el polinomio previo pasa a ser el nuevo respaldo $B(D) \leftarrow T(D)$ y el contador de pasos se reinicia a $m \leftarrow 1$.
+\end{enumerate}
+
+El siguiente pseudocódigo condensa el procedimiento completo en su forma operativa:
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!65, title=\small\textbf{Algoritmo de Berlekamp--Massey (pseudocódigo)}, boxrule=0.6pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
+\small
+\textbf{Entrada:} sucesión finita de bits $s = \langle s_0, s_1, \dots, s_{N-1}\rangle$.\\
+\textbf{Salida:} longitud mínima $L$ y polinomio de conexión $C(D)$ del LFSR más corto que genera $s$.
+\begin{enumerate}[leftmargin=1.6em, itemsep=1pt, topsep=4pt]
+    \item Inicializar $C(D) \leftarrow 1$, $B(D) \leftarrow 1$, $L \leftarrow 0$, $m \leftarrow 1$.
+    \item \textbf{Para} $n = 0, 1, \dots, N-1$ \textbf{hacer}:
+    \begin{enumerate}[label=\arabic{enumi}.\arabic*., leftmargin=1.8em, itemsep=1pt]
+        \item Calcular la discrepancia $d = s_n \xor prediccion$.
+        \item \textbf{Si} $d = 0$ \textbf{entonces}:
+        \begin{itemize}[leftmargin=1.4em, itemsep=0pt]
+            \item $m \leftarrow m + 1$ \hfill \emph{// el LFSR acierta; nada cambia}
+        \end{itemize}
+        \item \textbf{Si no} ($d = 1$):
+        \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+            \item $T(D) \leftarrow C(D)$ \hfill \emph{// guardar copia del polinomio actual}
+            \item $C(D) \leftarrow C(D) + D^m B(D)$ \hfill \emph{// cancelar el error en el bit $n$}
+            \item \textbf{Si} $2L \le n$ \textbf{entonces}:
+            \begin{itemize}[leftmargin=1.4em, itemsep=0pt]
+                \item $L \leftarrow n + 1 - L$
+                \item $B(D) \leftarrow T(D)$
+                \item $m \leftarrow 1$
+            \end{itemize}
+            \item \textbf{Si no}:
+            \begin{itemize}[leftmargin=1.4em, itemsep=0pt]
+                \item $m \leftarrow m + 1$
+            \end{itemize}
+        \end{itemize}
+    \end{enumerate}
+    \item \textbf{Devolver} $\langle C(D), L\rangle$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Por qué funciona \texorpdfstring{$C + D^m B$}{C + Dm B}}
+
+A primera vista, la actualización $C(D) \leftarrow C(D) + D^m B(D)$ puede parecer arbitraria, pero responde a una propiedad lineal muy directa: \textbf{la discrepancia de una suma de polinomios es la suma (XOR) de sus discrepancias}.
+
+Supongamos que el último cambio de longitud ocurrió en el paso $n'$. Por construcción, $B(D)$ es el polinomio que había justo antes de ese cambio: acertaba todos los bits anteriores a $n'$ (discrepancia $0$) y fallaba precisamente en la posición $n'$ (discrepancia $1$). Como desde entonces han pasado $m = n - n'$ pasos, al multiplicar $B(D)$ por $D^m$ desplazamos todos sus coeficientes $m$ posiciones hacia la derecha; esto equivale a evaluar la discrepancia de $B(D)$ con un retardo de $m$ bits. En consecuencia, la discrepancia de $D^m B(D)$ en cualquier posición $j$ es exactamente la discrepancia de $B(D)$ en $j - m$:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{En las posiciones anteriores ($j < n$):} tanto $C(D)$ como $D^m B(D)$ tienen discrepancia $0$ (porque $j - m < n - m = n'$, donde $B$ aún acertaba). Al sumarlos, $0 \xor 0 = 0$: \emph{todos los aciertos previos se conservan}.
+    \item \textbf{En la posición actual ($j = n$):} $C(D)$ falla (discrepancia $1$) y $D^m B(D)$ también falla porque $n - m = n'$ (discrepancia $1$). Al sumarlos en aritmética binaria, $1 \xor 1 = 0$: \emph{los dos errores se cancelan mutuamente}.
+\end{itemize}
+
+¿Y de dónde sale la condición $2L \le n$? El nuevo polinomio $C(D) + D^m B(D)$ puede tener grado hasta $n + 1 - L$. Cuando $2L > n$, se cumple $n + 1 - L \le L$, así que la corrección «cabe» dentro de la longitud $L$ que ya teníamos y no hace falta ampliar el registro. En cambio, cuando $2L \le n$, resulta $n + 1 - L > L$: el registro debe crecer hasta $n + 1 - L$ y, como veremos en el Bloque~6 mediante el Lema de Massey, ese salto es exactamente el mínimo posible.
+
+\subsection{Implementación en Python}
+
+Para traducir el algoritmo a Python seguimos la implementación de la Sección~7.9 de los apuntes. Cada polinomio $C(D) = c_0 + c_1 D + \dots + c_L D^L$ se representa como una lista binaria \texttt{[c0, c1, ..., cL]} con $c_0 = 1$. Bajo esta codificación, multiplicar $B(D)$ por $D^m$ es tan sencillo como anteponer $m$ ceros a la lista (\texttt{[0]*m + B}), y sumar dos polinomios consiste en hacer el XOR bit a bit tras igualar sus longitudes con ceros a la derecha.
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,aboveskip=4pt,belowskip=4pt]
+def berlekamp_massey(s, traza=None):
+    """Devuelve (L, C) del LFSR mas corto que genera s, con C = [1, c1, ..., cL].
+    Si se pasa una lista en traza, registra (n, s_n, d, C, L) en cada paso."""
+    C, B = [1], [1]
+    L, m = 0, 1
+    for n in range(len(s)):
+        d = s[n]
+        for i in range(1, L + 1):
+            d ^= C[i] * s[n - i] if i < len(C) else 0
+        if d == 0:
+            m += 1
+        else:
+            T = C[:]
+            Bm = [0] * m + B                          # D^m * B(D)
+            n_max = max(len(C), len(Bm))
+            C = C + [0] * (n_max - len(C))
+            Bm = Bm + [0] * (n_max - len(Bm))
+            C = [x ^ y for x, y in zip(C, Bm)]        # C(D) + D^m * B(D)
+            if 2 * L <= n:
+                L, B, m = n + 1 - L, T, 1
+            else:
+                m += 1
+            while len(C) > L + 1 and C[-1] == 0:
+                C.pop()
+        if traza is not None:
+            traza.append((n, s[n], d, C[:], L))
+    return L, C + [0] * (L + 1 - len(C))
+\end{lstlisting}
+
+El bucle \texttt{while} al final del caso $d = 1$ elimina ceros sobrantes a la derecha que superen el grado $L$, mientras que el relleno final \texttt{C + [0]*(L + 1 - len(C))} garantiza que el polinomio devuelto tenga siempre exactamente $L+1$ coeficientes (incluso si el coeficiente $c_L$ fuese $0$ en la sucesión finita analizada). En el siguiente bloque justificaremos teóricamente por qué este algoritmo es óptimo y por qué $2L$ bits bastan para fijar el registro, y en el Bloque~7 seguiremos su ejecución paso a paso sobre un ejemplo concreto.

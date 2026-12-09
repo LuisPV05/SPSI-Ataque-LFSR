@@ -1,4 +1,84 @@
 % !TeX root = ../main.tex
 
-\section{Título del Bloque 8}
-Contenido inicial del bloque 8.
+\section{El ataque completo}
+
+En los bloques anteriores hemos construido todas las piezas teóricas y algorítmicas: sabemos cómo genera bits un LFSR, cómo reconstruirlo con Berlekamp--Massey y por qué bastan $2L$ bits consecutivos para fijar el registro. En este bloque llevamos el ataque a la práctica sobre un mensaje real cifrado en ASCII, siguiendo el planteamiento del Ejercicio~7.9.1 (apartado~2) de los apuntes, y comprobamos experimentalmente qué ocurre cuando el atacante dispone de menos de $2L$ bits.
+
+\subsection{Escenario y verificación del LFSR de longitud 16}
+
+Elegimos un LFSR de longitud $L = 16$ con el polinomio de conexión
+\[
+    C(D) = 1 + D^2 + D^3 + D^5 + D^{16},
+\]
+tomado de tablas estándar de polinomios primitivos sobre $\mathbb{F}_2$ (Menezes, van Oorschot y Vanstone, 1996), cuya regla de recurrencia es $s_j = s_{j-2} \xor s_{j-3} \xor s_{j-5} \xor s_{j-16}$. Como estado inicial secreto (la clave de 16 bits) fijamos \texttt{1011010011001010}.
+
+Antes de cifrar, comprobamos con nuestro código que $C(D)$ es efectivamente primitivo. Basta verificar que desde algún estado inicial no nulo la sucesión alcanza periodo máximo $2^{16} - 1 = 65\,535$. Al ejecutar \texttt{periodo\_rapido(c\_real, clave)} obtenemos exactamente $65\,535$, confirmando que el registro genera una $m$-sucesión de periodo máximo.
+
+A continuación ciframos el mensaje en texto llano (codificado en ASCII a 8 bits por carácter, $53 \times 8 = 424$ bits):
+\begin{center}
+    «\texttt{Hola, nos vemos manana a las 10 en el punto acordado.}»
+\end{center}
+Generamos $424$ bits de secuencia cifrante $k$ con el LFSR y calculamos el texto cifrado bit a bit mediante $c_i = m_i \xor k_i$.
+
+\subsection{Ejecución del ataque con \texorpdfstring{$2L = 32$}{2L = 32} bits conocidos}
+
+Supongamos ahora que un atacante intercepta únicamente el texto cifrado $c$, desconoce tanto el polinomio $C(D)$ como el estado inicial, pero conoce (o adivina, por tratarse de una cabecera o saludo habitual) los primeros $4$ caracteres del mensaje: «\texttt{Hola}». Como cada carácter ASCII ocupa $8$ bits, dispone de $4 \times 8 = 32 = 2L$ bits consecutivos de texto llano. El ataque procede en cuatro pasos:
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+    \item \textbf{Obtención de la secuencia cifrante conocida:} el atacante calcula $k_i = c_i \xor m_i$ para los $32$ primeros bits, recuperando $\langle k_0, \dots, k_{31} \rangle$.
+    \item \textbf{Reconstrucción del LFSR:} aplica \texttt{berlekamp\_massey} a esos $32$ bits. El algoritmo devuelve la longitud $L = 16$ y el polinomio exacto $C(D) = 1 + D^2 + D^3 + D^5 + D^{16}$.
+    \item \textbf{Regeneración completa de la clave:} con el polinomio recuperado y los primeros $16$ bits $\langle k_0, \dots, k_{15} \rangle$ como estado inicial, regenera los $424$ bits completos de la secuencia cifrante $k$.
+    \item \textbf{Descifrado del mensaje:} aplica $m_i = c_i \xor k_i$ sobre todo el texto cifrado y lee el mensaje íntegro en claro.
+\end{enumerate}
+
+El núcleo del ataque en Python se reduce a unas pocas líneas (el programa completo y su salida íntegra se recogen en el Apéndice~A):
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,aboveskip=4pt,belowskip=4pt]
+def atacar(bits_cifrado, bits_llano_conocido):
+    k_conocida = [c ^ m for c, m in zip(bits_cifrado, bits_llano_conocido)]
+    L_rec, C_rec = berlekamp_massey(k_conocida)
+    k_rec = lfsr(C_rec[1:], k_conocida[:L_rec], len(bits_cifrado))
+    m_rec = [c ^ k for c, k in zip(bits_cifrado, k_rec)]
+    return L_rec, C_rec, m_rec
+\end{lstlisting}
+
+La salida obtenida al ejecutar el ataque con los $4$ primeros caracteres confirma la recuperación total del registro y del mensaje:
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!65, boxrule=0.5pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
+\shorthandoff{<>"}%
+\ttfamily\scriptsize
+Periodo obtenido: 65535 (esperado 2\^{}16 - 1 = 65535) -> Primitivo: True\\
+Cifrado (hex, primeros 16 bytes): [COMPLETAR\_HEX]...\\
+L recuperada: 16\\
+C(D) recuperado: 1 + D\^{}2 + D\^{}3 + D\^{}5 + D\^{}16\\
+Coincide con C(D) real: True\\
+Mensaje recuperado: Hola, nos vemos manana a las 10 en el punto acordado.\\
+Descifrado exacto: True
+\end{tcolorbox}
+
+\subsection{Qué ocurre con menos de \texorpdfstring{$2L$}{2L} bits conocidos}
+
+Para comprobar experimentalmente la necesidad de la cota $2L$, repetimos el ataque sobre el mismo texto cifrado variando el número de bits conocidos desde $16$ hasta $32$. La Tabla~\ref{tab:ataque_bits} resume los resultados obtenidos.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{ccccl}
+\toprule
+Bits & Caracteres & $L$ rec. & ¿Polinomio exacto? & ¿Éxito en el descifrado? \\
+\midrule
+16 & 2,00 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
+20 & 2,50 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
+24 & 3,00 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
+28 & 3,50 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
+30 & 3,75 & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} \\
+31 & 3,88 & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} \\
+\textbf{32} & \textbf{4,00} & \textbf{16} & \textbf{Sí} & \textbf{Sí (mensaje completo)} \\
+\bottomrule
+\end{tabular}
+\caption{Resultado del ataque sobre el LFSR de longitud $L = 16$ en función del número de bits conocidos de texto llano.}
+\label{tab:ataque_bits}
+\end{table}
+
+Cuando se proporcionan menos bits (por ejemplo, $20$ bits), Berlekamp--Massey encuentra un LFSR más corto que reproduce perfectamente esos $20$ bits iniciales, pero cuyo polinomio no coincide con $C(D)$: al extrapolar la secuencia más allá del bit $20$, la predicción diverge y el resto del mensaje se descifra como basura ininteligible.
+
+Para medir cuántos bits mínimos hacen falta \emph{en la práctica}, repetimos el experimento sobre $500$ estados iniciales aleatorios no nulos del mismo LFSR de longitud $16$. El resultado muestra que el mínimo necesario oscila entre \emph{[COMPLETAR\_MIN]} y $32$ bits (media de \emph{[COMPLETAR\_MEDIA]} bits; en nuestro ejemplo concreto bastaron \emph{[COMPLETAR\_CASO]} bits). Aunque en algunos casos afortunados el polinomio correcto aparece unos pocos bits antes de $2L$ (cuando los últimos bits no provocan discrepancia), $2L = 32$ bits es el umbral exacto a partir del cual el ataque tiene éxito en el 100\% de los casos.

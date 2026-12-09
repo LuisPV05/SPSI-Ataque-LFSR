@@ -1,4 +1,92 @@
 % !TeX root = ../main.tex
 
-\section{Título del Bloque 2}
-Contenido inicial del bloque 2.
+\section{Qué es un LFSR}
+
+Un \textbf{registro de desplazamiento con realimentación lineal} (LFSR, por sus siglas en inglés, \emph{Linear Feedback Shift Register}) de longitud $L$ es una fila de $L$ celdas de un bit. En cada paso de reloj, el registro entrega como salida el bit de uno de sus extremos, desplaza el contenido de las celdas restantes una posición hacia ese extremo e introduce por el extremo opuesto un nuevo bit calculado como la o exclusiva (XOR) de un subconjunto fijo de celdas.
+
+Su interés en criptografía y en ingeniería de comunicaciones es práctico: al construirse únicamente con biestables y puertas XOR, requiere muy poco hardware y genera bits a gran velocidad. Esto lo convirtió durante décadas en el bloque básico más sencillo para construir generadores de secuencias cifrantes.
+
+\begin{definicion}
+Sea $L \in \mathbb{N}^{*}$ y sean $c_1, \dots, c_L \in \{0, 1\}$ con $c_L = 1$. El LFSR de \emph{polinomio de conexión}
+\[
+    C(D) = 1 + c_1 D + c_2 D^2 + \dots + c_L D^L
+\]
+y \emph{estado inicial} $\langle s_0, \dots, s_{L-1} \rangle$ genera la sucesión $s_0, s_1, s_2, \dots$ definida, para todo $j \ge L$, por la relación de recurrencia lineal
+\[
+    s_j = c_1 s_{j-1} \xor c_2 s_{j-2} \xor \dots \xor c_L s_{j-L}.
+\]
+El estado del registro en el paso $j$ es el bloque $\langle s_j, \dots, s_{j+L-1} \rangle$.
+\end{definicion}
+
+Los coeficientes $c_i$ indican qué celdas participan en la realimentación ($c_i = 1$ si la celda está conectada a la puerta XOR y $c_i = 0$ en caso contrario). Exigir $c_L = 1$ garantiza que la última celda interviene realmente en el cálculo y que la longitud efectiva del registro es $L$.
+
+\subsection{Ejemplo guía: $C(D) = 1 + D + D^4$}
+
+Para ilustrar el funcionamiento ---y fijar el ejemplo que acompañará al resto del trabajo--- consideramos el LFSR de longitud $L = 4$ con polinomio de conexión $C(D) = 1 + D + D^4$ ($c_1 = 1$, $c_2 = 0$, $c_3 = 0$, $c_4 = 1$). Su regla de recurrencia es
+\[
+    s_j = s_{j-1} \xor s_{j-4} \qquad (j \ge 4).
+\]
+La Figura~\ref{fig:esquema_lfsr} muestra su estructura en hardware: en cada ciclo sale el bit más antiguo por la izquierda ($s_{j-4}$), las celdas se desplazan una posición a la izquierda y entra por la derecha el resultado de $s_{j-1} \xor s_{j-4}$.
+
+\begin{figure}[H]
+    \centering
+    \shorthandoff{<>}
+    \begin{tikzpicture}[
+        cell/.style={draw, minimum width=1.4cm, minimum height=0.85cm, font=\small},
+        xor/.style={draw, circle, inner sep=1pt, font=\normalsize},
+        >=stealth, thick
+    ]
+        % Celdas del registro (izquierda = bit más antiguo que sale; derecha = bit más reciente)
+        \node[cell] (c4) at (0,0) {$s_{j-4}$};
+        \node[cell] (c3) at (1.8,0) {$s_{j-3}$};
+        \node[cell] (c2) at (3.6,0) {$s_{j-2}$};
+        \node[cell] (c1) at (5.4,0) {$s_{j-1}$};
+
+        % Flechas de desplazamiento (de derecha a izquierda)
+        \draw[->] (c1.west) -- (c2.east);
+        \draw[->] (c2.west) -- (c3.east);
+        \draw[->] (c3.west) -- (c4.east);
+
+        % Salida por la izquierda
+        \draw[->] (c4.west) -- ++(-1.1,0) node[left, font=\small] {Salida ($s_{j-4}$)};
+
+        % Puerta XOR arriba
+        \node[xor] (xor) at (2.7, 1.45) {$\xor$};
+
+        % Tomas de realimentación (c4 = 1 y c1 = 1)
+        \draw[->] (c4.north) |- node[pos=0.25, left, font=\footnotesize] {$c_4 = 1$} (xor.west);
+        \draw[->] (c1.north) |- node[pos=0.25, right, font=\footnotesize] {$c_1 = 1$} (xor.east);
+
+        % Entrada del nuevo bit por la derecha
+        \draw[->] (xor.north) -- ++(0, 0.35) -| (6.8, 0) -- node[above, pos=0.5, font=\footnotesize] {$s_j$} (c1.east);
+    \end{tikzpicture}
+    \caption{Esquema del LFSR con polinomio de conexión $C(D) = 1 + D + D^4$ ($s_j = s_{j-1} \xor s_{j-4}$).}
+    \label{fig:esquema_lfsr}
+\end{figure}
+
+Partiendo del estado inicial $\langle s_0, s_1, s_2, s_3 \rangle = 1000$, el registro recorre los estados recogidos en la Tabla~\ref{tab:estados_lfsr}. En el paso 15 vuelve al estado inicial $1000$, por lo que ha atravesado los $15$ estados no nulos posibles y genera la sucesión periódica de periodo $15$:
+\[
+    100011110101100\,100011110101100\dots
+\]
+
+\begin{table}[H]
+    \centering\footnotesize
+    \begin{tabular}{cc c cc}
+        \toprule
+        Paso $j$ & Estado $\langle s_j, s_{j+1}, s_{j+2}, s_{j+3}\rangle$ & \quad & Paso $j$ & Estado $\langle s_j, s_{j+1}, s_{j+2}, s_{j+3}\rangle$ \\
+        \midrule
+        0 & \texttt{1000} & & 8  & \texttt{0101} \\
+        1 & \texttt{0001} & & 9  & \texttt{1011} \\
+        2 & \texttt{0011} & & 10 & \texttt{0110} \\
+        3 & \texttt{0111} & & 11 & \texttt{1100} \\
+        4 & \texttt{1111} & & 12 & \texttt{1001} \\
+        5 & \texttt{1110} & & 13 & \texttt{0010} \\
+        6 & \texttt{1101} & & 14 & \texttt{0100} \\
+        7 & \texttt{1010} & & 15 & \texttt{1000} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Evolución de estados del LFSR $C(D) = 1 + D + D^4$ desde el estado inicial \texttt{1000}.}
+    \label{tab:estados_lfsr}
+\end{table}
+
+Para verificar este comportamiento de forma programática, hemos implementado en Python la función \texttt{lfsr(c, inicio, n)} siguiendo la Sección~7.9 de los apuntes (código completo y salida en el Apéndice~A). Al ejecutarla con \texttt{c = [1, 0, 0, 1]} e \texttt{inicio = [1, 0, 0, 0]}, reproduce exactamente los $15$ estados de la Tabla~\ref{tab:estados_lfsr} y la sucesión anterior. En el siguiente bloque analizaremos por qué este polinomio alcanza el periodo máximo y qué propiedades estadísticas exhibe su salida.
