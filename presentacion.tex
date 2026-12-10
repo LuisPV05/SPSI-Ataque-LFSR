@@ -66,8 +66,6 @@
   \nointerlineskip%
   \begin{beamercolorbox}[wd=\paperwidth,ht=1.05cm,dp=0.25cm,leftskip=0.6cm,rightskip=0.45cm]{frametitle}%
     \usebeamerfont{frametitle}\insertframetitle%
-    \hfill%
-    \tikz[baseline=(n.base)]\node[fill=\colororador,text=white,rounded corners=2.5pt,inner xsep=6pt,inner ysep=2.5pt,font=\scriptsize\bfseries](n){\oradoractual};%
   \end{beamercolorbox}%
   \vspace{-0.15cm}%
 }
@@ -95,12 +93,10 @@
   belowskip=3pt
 }
 
-% Metadatos (%TODO: sustituir por los nombres reales, asignatura y universidad)
+% Metadatos
 \title{Ataque a un LFSR con el algoritmo de Berlekamp--Massey}
 \subtitle{Por qué parecer aleatorio no basta en criptografía}
-%TODO: sustituir Integrante A, B y C por los nombres reales del grupo
-\author{Integrante A, Integrante B y Integrante C}
-%TODO: confirmar nombre exacto de la asignatura y universidad
+\author{Luis Pérez Velasco, Pablo Ordóñez Gómez y Ángel Moreno Expósito}
 \institute{SPSI --- Criptografía \quad|\quad Universidad de Granada}
 \date{\today}
 
@@ -116,28 +112,26 @@
     \node[anchor=west,text=white,font=\small\bfseries] at ([xshift=0.8cm,yshift=-0.75cm]current page.north west)
       {SPSI --- CRIPTOGRAFÍA};
     \node[anchor=east,fill=white!18!navy,text=white,rounded corners=3pt,inner xsep=8pt,inner ysep=3pt,font=\footnotesize\bfseries]
-      at ([xshift=-0.8cm,yshift=-0.75cm]current page.north east) {Presentación (A $\cdot$ B $\cdot$ C)};
+      at ([xshift=-0.8cm,yshift=-0.75cm]current page.north east) {Universidad de Granada};
   \end{tikzpicture}\par
   \vspace*{2.1cm}
-  \begin{minipage}[t]{0.86\textwidth}
+  \begin{minipage}[t]{0.88\textwidth}
     {\LARGE\bfseries\color{navy} Ataque a un LFSR con el algoritmo de Berlekamp--Massey\par}
     \vspace{0.35cm}
     {\large\color{steel} De unos pocos bits conocidos a recuperar el mensaje entero\par}
     \vspace{0.85cm}
-    %TODO: sustituir por los nombres reales de A, B y C
-    {\normalsize
-      \mbox{\textbf{Persona A:} [Nombre A]} \quad\textbar\quad
-      \mbox{\textbf{Persona B:} [Nombre B]} \quad\textbar\quad
-      \mbox{\textbf{Persona C:} [Nombre C]}\par}
+    {\normalsize\bfseries
+      Luis Pérez Velasco \;\textcolor{gray}{\textbar}\;
+      Pablo Ordóñez Gómez \;\textcolor{gray}{\textbar}\;
+      Ángel Moreno Expósito\par}
     \vspace{0.3cm}
-    %TODO: confirmar asignatura, grado y universidad
     {\small\color{gray} Seguridad y Protección de Sistemas Informáticos (SPSI) --- Universidad de Granada\par}
   \end{minipage}
 
   \note{
     \textbf{Oradores: Todos (\textasciitilde 20 s)}
     \begin{itemize}
-      \item Presentación rápida de los tres integrantes (A, B y C) y del título del trabajo.
+      \item Presentación rápida de los tres integrantes (Luis, Pablo y Ángel) y del título del trabajo.
       \item Idea central en una frase: ciframos un texto con un LFSR y lo rompemos conociendo solo unos pocos bits del texto llano.
       \item Dar paso al índice de la exposición.
     \end{itemize}
@@ -148,38 +142,34 @@
 % 2. INDICE / GUION (Todos)
 % ==============================================================================
 \setorador{Todos}{colAll}
-\begin{frame}{Guion de la exposición}
+\begin{frame}{Índice}
   \begin{columns}[T]
-    \begin{column}{0.51\textwidth}
-      \small\renewcommand{\arraystretch}{1.22}
-      \begin{tabular}{@{}cll@{}}
+    \begin{column}{0.48\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}cl@{}}
         \toprule
-        \textbf{\#} & \textbf{Bloque} & \textbf{Orador} \\
+        \textbf{\#} & \textbf{Apartado} \\
         \midrule
-        1 & Introducción y motivación & \textcolor{colA}{\textbf{A}} \\
-        2 & Qué es un LFSR & \textcolor{colB}{\textbf{B}} \\
-        3 & Propiedades del LFSR & \textcolor{colC}{\textbf{C}} \\
-        4 & Complejidad lineal & \textcolor{colA}{\textbf{A}} \\
-        5 & Algoritmo de Berlekamp--Massey & \textcolor{colB}{\textbf{B}} \\
+        1 & Introducción y motivación \\
+        2 & Qué es un LFSR \\
+        3 & Propiedades del LFSR \\
+        4 & Complejidad lineal \\
+        5 & Algoritmo de Berlekamp--Massey \\
         \bottomrule
       \end{tabular}
     \end{column}
-    \begin{column}{0.45\textwidth}
-      \small\renewcommand{\arraystretch}{1.22}
-      \begin{tabular}{@{}cll@{}}
+    \begin{column}{0.46\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}cl@{}}
         \toprule
-        \textbf{\#} & \textbf{Bloque} & \textbf{Orador} \\
+        \textbf{\#} & \textbf{Apartado} \\
         \midrule
-        6 & Garantías teóricas & \textcolor{colC}{\textbf{C}} \\
-        7 & Ejemplo a mano & \textcolor{colA}{\textbf{A}} \\
-        8 & El ataque completo & \textcolor{colB}{\textbf{B}} \\
-        9 & Conclusiones y defensas & \textcolor{colC}{\textbf{C}} \\
+        6 & Garantías teóricas \\
+        7 & Ejemplo a mano \\
+        8 & El ataque completo \\
+        9 & Conclusiones y defensas \\
         \bottomrule
       \end{tabular}
-      \vspace{0.35cm}
-      \begin{minipage}{0.75\textwidth}
-        \scriptsize\color{gray} Turno intercalado \textbf{A--B--C--A--B--C--A--B--C}.
-      \end{minipage}
     \end{column}
   \end{columns}
 
@@ -187,8 +177,8 @@
     \textbf{Oradores: Todos (\textasciitilde 25 s)}
     \begin{itemize}
       \item Explicar el hilo en tres partes: (1--3) qué es un LFSR y por qué parece bueno; (4--7) su debilidad lineal y el algoritmo de Berlekamp--Massey; (8--9) ataque real y defensas.
-      \item Aclarar que nos turnamos en orden A--B--C.
-      \item Comienza Persona A con el Bloque 1.
+      \item Aclarar que nos turnamos de forma intercalada (Luis, Pablo, Ángel).
+      \item Comienza Luis con el Bloque 1.
     \end{itemize}
   }
 \end{frame}
@@ -196,7 +186,7 @@
 % ==============================================================================
 % 3. BLOQUE 1: INTRODUCCION Y MOTIVACION (A)
 % ==============================================================================
-\setorador{Persona A}{colA}
+\setorador{Luis}{colA}
 \begin{frame}{1. Introducción y motivación}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
@@ -235,11 +225,11 @@
   \end{minipage}
 
   \note{
-    \textbf{Persona A (\textasciitilde 1 min)}
+    \textbf{Luis (\textasciitilde 1 min)}
     \begin{itemize}
       \item Explicar el cifrado en flujo con XOR y señalar el ejemplo de la letra \texttt{H}: aplicar dos veces la misma clave recupera el texto llano.
       \item Mencionar la libreta de un solo uso (Vernam/Shannon, secreto perfecto) y sus dos problemas: tamaño de clave y prohibición de reutilizarla ($C_1\xor C_2 = M_1\xor M_2$).
-      \item Enunciar el objetivo del trabajo y dar paso a Persona B para explicar qué es un LFSR.
+      \item Enunciar el objetivo del trabajo y dar paso a Pablo para explicar qué es un LFSR.
     \end{itemize}
   }
 \end{frame}
@@ -247,7 +237,7 @@
 % ==============================================================================
 % 4. BLOQUE 2: QUE ES UN LFSR (B)
 % ==============================================================================
-\setorador{Persona B}{colB}
+\setorador{Pablo}{colB}
 \begin{frame}{2. Qué es un LFSR}
   \textbf{Definición:} registro de $L$ celdas con polinomio de conexión $C(D) = 1 + c_1 D + \dots + c_L D^L$ ($c_L = 1$) y estado inicial $\langle s_0, \dots, s_{L-1}\rangle$:
   \[
@@ -294,12 +284,12 @@
   \end{minipage}
 
   \note{
-    \textbf{Persona B (\textasciitilde 1 min 15 s)}
+    \textbf{Pablo (\textasciitilde 1 min 15 s)}
     \begin{itemize}
       \item Explicar el funcionamiento físico: fila de $L$ biestables, desplazamiento y realimentación XOR.
       \item Recorrer el esquema del ejemplo guía $C(D)=1+D+D^4$: solo se conectan las celdas con $c_1=1$ y $c_4=1$.
       \item Señalar que desde \texttt{1000} recorre los 15 estados no nulos y vuelve a \texttt{1000} en el paso 15.
-      \item Destacar por qué atraía en criptografía: muy barato y rápido en hardware. Paso a Persona C.
+      \item Destacar por qué atraía en criptografía: muy barato y rápido en hardware. Paso a Ángel.
     \end{itemize}
   }
 \end{frame}
@@ -307,75 +297,113 @@
 % ==============================================================================
 % 5. BLOQUE 3 (1/2): PERIODO MAXIMO Y POLINOMIOS PRIMITIVOS (C)
 % ==============================================================================
-\setorador{Persona C}{colC}
+\setorador{Ángel}{colC}
 \begin{frame}{3. Propiedades del LFSR: periodo y polinomios primitivos}
-  \begin{itemize}
-    \item \textbf{Lema 7.3.1:} como $c_L = 1$, la transición es biyectiva $\Rightarrow$ el estado nulo queda aislado y el periodo es, como mucho, \textbf{$2^L - 1$}.
-    \item \textbf{Teorema 7.3.6:} se alcanza periodo máximo $2^L - 1$ (una \emph{m-sucesión}) desde todo estado no nulo $\Longleftrightarrow$ \textbf{$C(D)$ es primitivo}.
-  \end{itemize}
-  \vspace{0.15cm}
-  \begin{minipage}{0.82\textwidth}
-    \centering\footnotesize
-    \begin{tabular}{@{}llc@{}}
-      \toprule
-      Polinomio $C(D)$ (grado 4) & Tipo & Periodos obtenidos \\
-      \midrule
-      $1+D^2+D^4=(1+D+D^2)^2$ & reducible & 3 y 6 (según estado) \\
-      $1+D+D^2+D^3+D^4$ & irreducible, no primitivo & 5 \\
-      \rowcolor{hirow2} $1+D+D^4$ & \textbf{primitivo} & \textbf{15} \\
-      \bottomrule
-    \end{tabular}
-    \vspace{0.18cm}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.82, transform shape, >=Stealth, thick]
+        % Estado nulo aislado
+        \node[draw=badred, fill=badred!10, circle, minimum size=1.05cm, font=\scriptsize\ttfamily\bfseries, text=badred] (z) at (-1.55, 0) {0000};
+        \draw[->, badred] (z) to[out=120,in=60,looseness=5] node[above, font=\scriptsize, text=badred] {aislado} (z);
 
-    {\footnotesize \emph{Irreducible no basta:} $1+D+D^2+D^3+D^4$ divide a $1+D^5$ (periodo 5).\\
-    Para $L=16$, un polinomio primitivo alcanza periodo $2^{16}-1 = 65\,535$.}
-  \end{minipage}
+        % Ciclo de 15 estados no nulos
+        \draw[steel, very thick, dashed] (1.35, 0) circle (1.42cm);
+        \node[draw=navy, fill=hirow2, rounded corners=2pt, font=\scriptsize\ttfamily\bfseries] (s0) at (1.35, 1.42) {1000};
+        \node[draw=navy, fill=softbg, rounded corners=2pt, font=\scriptsize\ttfamily] (s1) at (2.77, 0) {0001};
+        \node[draw=navy, fill=softbg, rounded corners=2pt, font=\scriptsize\ttfamily] (s2) at (1.35, -1.42) {\dots};
+        \node[draw=navy, fill=softbg, rounded corners=2pt, font=\scriptsize\ttfamily] (s3) at (-0.07, 0) {0100};
+        \draw[->, steel, very thick] (1.85, 1.32) arc (70:22:1.42cm);
+        \draw[->, steel, very thick] (2.67, -0.5) arc (-20:-68:1.42cm);
+        \draw[->, steel, very thick] (0.85, -1.32) arc (-110:-158:1.42cm);
+        \draw[->, steel, very thick] (0.03, 0.5) arc (160:112:1.42cm);
+        \node[align=center, font=\footnotesize\bfseries, text=navy] at (1.35, 0) {Máx.\\$2^L - 1$\\($15$ estados)};
+      \end{tikzpicture}
+      \vspace{0.15cm}
 
-  \note{
-    \textbf{Persona C (\textasciitilde 35 s)}
-    \begin{itemize}
-      \item Justificar en dos frases el límite $2^L - 1$: $2^L$ estados posibles y el estado todo ceros nunca se alcanza desde uno no nulo.
-      \item Comparar las tres filas de la tabla de grado 4: reducible da 3 y 6; irreducible no primitivo da 5; solo el primitivo da 15.
-      \item Conectar con $L=16$ ($65\,535$ bits) que se usará en el ataque.
-    \end{itemize}
+      {\scriptsize\color{gray} $c_L=1 \Rightarrow$ transición reversible (sin caer en \texttt{0000}).}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      {\small\textbf{Solo un polinomio \textcolor{steel}{primitivo} alcanza $2^L-1$:}}
+      \vspace{0.15cm}
+
+      {\footnotesize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Polinomio (grado 4) & Tipo & Periodo \\
+        \midrule
+        $1+D^2+D^4$ & reducible & \textcolor{badred}{\textbf{3 y 6}} \\
+        $1+D+D^2+D^3+D^4$ & irred., no prim. & \textcolor{orange!85!black}{\textbf{5}} \\
+        \rowcolor{hirow2} $1+D+D^4$ & \textbf{primitivo} & \textcolor{okgreen}{\textbf{15}} \\
+        \bottomrule
+      \end{tabular}}
+      \vspace{0.22cm}
+
+      \begin{minipage}{0.95\textwidth}
+        \begin{tcolorbox}[colback=softbg,colframe=steel,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt]
+          \scriptsize\textbf{Irreducible no basta:} $1+D+D^2+D^3+D^4 \mid 1+D^5$.\\
+          Con $L=16$ primitivo $\Rightarrow$ periodo \textbf{65\,535 bits}.
+        \end{tcolorbox}
+      \end{minipage}
+    \end{column}
+  \end{columns}
+
+  \note{\footnotesize
+    \textbf{Ángel (\textasciitilde 50 s)} --- \emph{Acción: señala los dos puntos de arriba y recorre las 3 filas de la tabla hasta la azul.}\\[4pt]
+    «Gracias, Pablo. Ahora que sabemos cómo funciona un LFSR, la pregunta es: ¿por qué durante años pareció un buen generador de secuencia cifrante?\\[3pt]
+    Primero, por su periodo. Como el último coeficiente del polinomio es uno, el paso entre estados es reversible: el estado todo ceros nunca se alcanza desde un estado no nulo, así que el periodo máximo posible es dos elevado a la longitud del registro menos uno.\\[3pt]
+    Pero no sirve cualquier polinomio: solo alcanzamos ese periodo máximo desde cualquier estado no nulo si el polinomio de conexión es \textbf{primitivo}. Con nuestro código comprobamos tres polinomios de grado cuatro desde todos los estados iniciales: el reducible solo da periodos tres y seis; el irreducible no primitivo da periodo cinco porque divide a uno más D a la quinta; y únicamente el primitivo, uno más D más D a la cuarta, alcanza los quince bits. Para longitud dieciséis, esto ya supone un periodo de sesenta y cinco mil quinientos treinta y cinco bits.»\\[3pt]
+    \emph{Acción: pasa a la diapositiva 6.}
   }
 \end{frame}
 
 % ==============================================================================
 % 6. BLOQUE 3 (2/2): M-SUCESIONES Y POSTULADOS DE GOLOMB (C)
 % ==============================================================================
-\setorador{Persona C}{colC}
+\setorador{Ángel}{colC}
 \begin{frame}{3. Propiedades del LFSR: m-sucesiones y Golomb}
-  \textbf{Una m-sucesión cumple los 3 postulados de Golomb} ($L=4$: \texttt{100011110101100}):
-  \vspace{0.1cm}
   \begin{columns}[T]
-    \begin{column}{0.54\textwidth}
-      \begin{itemize}\small
-        \item \textbf{G1 (equilibrio):} $8$ unos y $7$ ceros ($2^{L-1}$ y $2^{L-1}-1$).
-        \item \textbf{G2 (rachas):} $8$ rachas circulares ($4$ de lon.\ 1, $2$ de lon.\ 2\dots).
-        \item \textbf{G3 (autocorrelación):} distancia de Hamming $= 8$ con los $14$ desplazamientos.
-      \end{itemize}
+    \begin{column}{0.31\textwidth}
+      \begin{tcolorbox}[colback=softbg,colframe=navy,boxrule=0.5pt,title=\scriptsize\textbf{G1 $\cdot$ Equilibrio},left=4pt,right=4pt,top=3pt,bottom=3pt]
+        \centering
+        \begin{tikzpicture}[scale=0.85, transform shape]
+          \fill[blue!30] (0,0) rectangle (1.92,0.45);
+          \fill[orange!35] (1.92,0) rectangle (3.6,0.45);
+          \draw[navy] (0,0) rectangle (3.6,0.45);
+          \node[font=\scriptsize\bfseries] at (0.96,0.225) {8 unos};
+          \node[font=\scriptsize\bfseries] at (2.76,0.225) {7 ceros};
+        \end{tikzpicture}\\[2pt]
+        {\scriptsize $2^{L-1}$ y $2^{L-1}-1$}
+      \end{tcolorbox}
     \end{column}
-    \begin{column}{0.43\textwidth}
-      \centering\footnotesize
-      \begin{tabular}{@{}cccc@{}}
-        \toprule
-        Lon. & Unos & Ceros & Mín.\ G2 \\
-        \midrule
-        1 & 2 & 2 & 4 \\
-        2 & 1 & 1 & 2 \\
-        3 & 0 & 1 & 1 \\
-        4 & 1 & 0 & --- \\
-        \midrule
-        \textbf{Total} & \textbf{4} & \textbf{4} & \textbf{8 rachas} \\
-        \bottomrule
-      \end{tabular}
+    \begin{column}{0.34\textwidth}
+      \begin{tcolorbox}[colback=softbg,colframe=navy,boxrule=0.5pt,title=\scriptsize\textbf{G2 $\cdot$ 8 rachas circulares},left=4pt,right=4pt,top=3pt,bottom=3pt]
+        \centering
+        \begin{tikzpicture}[xscale=0.72, yscale=0.22, font=\scriptsize]
+          \fill[steel!70] (0,0) rectangle (0.7,4); \node[above] at (0.35,4) {4};
+          \fill[steel!70] (1.1,0) rectangle (1.8,2); \node[above] at (1.45,2) {2};
+          \fill[steel!70] (2.2,0) rectangle (2.9,1); \node[above] at (2.55,1) {1};
+          \fill[steel!70] (3.3,0) rectangle (4.0,1); \node[above] at (3.65,1) {1};
+          \draw[gray] (-0.1,0) -- (4.2,0);
+          \node[below] at (0.35,0) {l=1};
+          \node[below] at (1.45,0) {l=2};
+          \node[below] at (2.55,0) {l=3};
+          \node[below] at (3.65,0) {l=4};
+        \end{tikzpicture}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{tcolorbox}[colback=softbg,colframe=navy,boxrule=0.5pt,title=\scriptsize\textbf{G3 $\cdot$ Autocorrelación},left=4pt,right=4pt,top=3pt,bottom=3pt]
+        \centering
+        {\large\bfseries\color{steel} $d_H = 8$}\\[2pt]
+        {\scriptsize constante en los $14$ desplazamientos ($2^{L-1}$)}
+      \end{tcolorbox}
     \end{column}
   \end{columns}
-  \vspace{0.1cm}
+  \vspace{0.2cm}
   \begin{minipage}{0.72\textwidth}
     \centering
-    \begin{tikzpicture}[x=0.52cm,y=0.46cm,font=\footnotesize]
+    \begin{tikzpicture}[x=0.56cm,y=0.52cm,font=\footnotesize]
       \def\bits{1,0,0,0,1,1,1,1,0,1,0,1,1,0,0}
       \foreach \b [count=\i from 0] in \bits {
         \ifnum\b=1 \def\col{blue!22}\else\def\col{orange!25}\fi
@@ -388,25 +416,26 @@
       }
       \node[anchor=east] at (-.15,.5) {$s_j$:};
     \end{tikzpicture}
-    \vspace{0.05cm}
+    \vspace{0.15cm}
 
-    {\small\bfseries\color{badred} «Parece aleatorio, pero eso no basta.»}
+    \begin{tcolorbox}[colback=badred!8,colframe=badred,boxrule=0.7pt,left=6pt,right=6pt,top=3pt,bottom=3pt,width=0.88\textwidth]
+      \centering\small\bfseries\color{badred} «Parece aleatorio, pero eso no basta.»
+    \end{tcolorbox}
   \end{minipage}
 
-  \note{
-    \textbf{Persona C (\textasciitilde 40 s)}
-    \begin{itemize}
-      \item Señalar los 3 postulados de Golomb verificados con código en el periodo de 15 bits: 8 unos / 7 ceros, distribución exacta de 8 rachas y Hamming constante 8.
-      \item Mostrar el diagrama de colores con las 8 rachas.
-      \item Cerrar con la frase clave («parece aleatorio, pero eso no basta») y dar paso a Persona A para la complejidad lineal.
-    \end{itemize}
+  \note{\footnotesize
+    \textbf{Ángel (\textasciitilde 50 s)} --- \emph{Acción: señala G1, G2, G3, la tabla de rachas y el diagrama de colores; pausa antes de la frase roja.}\\[4pt]
+    «Cuando el polinomio es primitivo obtenemos una \emph{m-sucesión}, y lo sorprendente es que cumple los \textbf{tres postulados de Golomb} para parecer aleatoria.\\[3pt]
+    Lo comprobamos con código en nuestro periodo de quince bits: primero, equilibrio, hay ocho unos y siete ceros; segundo, rachas, como veis en la tabla y en el diagrama de colores, hay ocho rachas circulares ---la mitad de longitud uno, la cuarta parte de longitud dos--- exactamente lo que exige el segundo postulado; y tercero, autocorrelación constante: la distancia de Hamming con cualquiera de sus catorce desplazamientos es siempre ocho.\\[3pt]
+    En resumen: si le pasamos pruebas estadísticas a un LFSR primitivo, las aprueba todas. \emph{(pausa breve)} Pero \textbf{parece aleatorio, y eso no basta}. Luis os explica ahora dónde está su debilidad.»\\[3pt]
+    \emph{Acción: pasa a la diapositiva 7 y cede la palabra a Luis.}
   }
 \end{frame}
 
 % ==============================================================================
 % 7. BLOQUE 4: COMPLEJIDAD LINEAL (A)
 % ==============================================================================
-\setorador{Persona A}{colA}
+\setorador{Luis}{colA}
 \begin{frame}{4. La debilidad: linealidad y complejidad lineal}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
@@ -432,11 +461,11 @@
   \end{columns}
 
   \note{
-    \textbf{Persona A (\textasciitilde 1 min 15 s)}
+    \textbf{Luis (\textasciitilde 1 min 15 s)}
     \begin{itemize}
       \item Definir complejidad lineal $L(s)$ y contrastar una sucesión periódica sencilla ($L=2$) con una aleatoria ($L_n \approx n/2$, media 50,3 en 100 bits).
       \item Explicar la gráfica de la escalera: cada salto refleja $L$ respecto a $(n+1)/2$, de modo que oscila en torno a $n/2$.
-      \item Remarcar la consecuencia criptográfica: $2L$ bits consecutivos bastan para fijar el LFSR (incluso con $L=128$, solo 256 bits). Paso a Persona B.
+      \item Remarcar la consecuencia criptográfica: $2L$ bits consecutivos bastan para fijar el LFSR (incluso con $L=128$, solo 256 bits). Paso a Pablo.
     \end{itemize}
   }
 \end{frame}
@@ -444,7 +473,7 @@
 % ==============================================================================
 % 8. BLOQUE 5 (1/2): ALGORITMO DE BERLEKAMP-MASSEY (IDEA) (B)
 % ==============================================================================
-\setorador{Persona B}{colB}
+\setorador{Pablo}{colB}
 \begin{frame}{5. Algoritmo de Berlekamp--Massey: la idea}
   Recorre la sucesión bit a bit ($n = 0, \dots, N-1$) manteniendo un LFSR $\langle C(D), L\rangle$.
   \vspace{0.15cm}
@@ -469,7 +498,7 @@
   \end{minipage}
 
   \note{
-    \textbf{Persona B (\textasciitilde 45 s)}
+    \textbf{Pablo (\textasciitilde 45 s)}
     \begin{itemize}
       \item Explicar qué mide la discrepancia $d$: 0 si el LFSR actual predice bien $s_n$, 1 si falla.
       \item Dar la intuición de $C + D^m B$: por linealidad, las discrepancias se suman con XOR; los aciertos previos se mantienen ($0\xor 0=0$) y el fallo actual se cancela ($1\xor 1=0$).
@@ -481,7 +510,7 @@
 % ==============================================================================
 % 9. BLOQUE 5 (2/2): PSEUDOCODIGO Y VARIABLES B, m (B)
 % ==============================================================================
-\setorador{Persona B}{colB}
+\setorador{Pablo}{colB}
 \begin{frame}[fragile]{5. Algoritmo de Berlekamp--Massey: pseudocódigo y variables}
   \begin{columns}[T]
     \begin{column}{0.53\textwidth}
@@ -511,11 +540,11 @@
   \end{columns}
 
   \note{
-    \textbf{Persona B (\textasciitilde 45 s)}
+    \textbf{Pablo (\textasciitilde 45 s)}
     \begin{itemize}
       \item Recorrer rápidamente las 10 líneas del pseudocódigo: inicialización, cálculo de $d$ y los dos casos de $d=1$.
       \item Subrayar el significado de $B(D)$ y $m$, que suele ser lo más difícil: $B$ es el respaldo del último cambio y $m$ cuenta cuántos pasos han pasado para alinearlo con $D^m$.
-      \item Dar paso a Persona C para las garantías teóricas del algoritmo.
+      \item Dar paso a Ángel para las garantías teóricas del algoritmo.
     \end{itemize}
   }
 \end{frame}
@@ -523,42 +552,71 @@
 % ==============================================================================
 % 10. BLOQUE 6: GARANTIAS TEORICAS (C)
 % ==============================================================================
-\setorador{Persona C}{colC}
+\setorador{Ángel}{colC}
 \begin{frame}{6. Garantías teóricas del algoritmo}
-  \begin{itemize}
-    \item \textbf{Ejemplo 7.4.1:} $0\dots 01$ ($n$ bits) tiene complejidad $L_n = n$ (un solo bit dispara $L_n$).
-    \item \textbf{Lema de Massey (7.4.1):} si $\langle C,L\rangle$ falla en $s_n$, todo LFSR válido cumple $L' \ge n+1-L$.
-    \item \textbf{Optimalidad (Teo.\ 7.4.2):} tras $n$ bits, Berlekamp--Massey devuelve exactamente $L_n$.
-  \end{itemize}
-  \vspace{0.1cm}
-  \begin{minipage}{0.76\textwidth}
-    \begin{tcolorbox}[colback=hirow2,colframe=navy,boxrule=0.6pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
-      \small\textbf{Corolario 7.4.3 (los $2L$ bits):} si la sucesión viene de un LFSR de longitud $L$, tras leer \textbf{$2L$ bits} el algoritmo ya no cambia.\\[3pt]
-      \emph{Contradicción:} siempre $L_n \le L$; si fallara en $n \ge 2L$, saltaría a
-      \[
-        L_{n+1} \ge n + 1 - L_n \ge 2L + 1 - L = L + 1 > L \quad \text{(imposible).}
-      \]
-    \end{tcolorbox}
-  \end{minipage}
-  \vspace{0.12cm}
-  \begin{minipage}{0.74\textwidth}
-    {\footnotesize\color{okgreen} \textbf{Código:} $L_n=n$ en $0\dots 01$ $\cdot$ B-M = mínimo en \textbf{256/256} (8 bits) $\cdot$ último fallo siempre $\le \mathbf{2L-1}$.}
-  \end{minipage}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.86, transform shape, >=Stealth, thick]
+        % Ejes
+        \draw[->, navy] (0,0) -- (6.3,0) node[right, font=\scriptsize] {bits $n$};
+        \draw[->, navy] (0,0) -- (0,3.1) node[above, font=\scriptsize] {$L_n$};
 
-  \note{
-    \textbf{Persona C (\textasciitilde 1 min)}
-    \begin{itemize}
-      \item Mencionar brevemente el Ejemplo 7.4.1, el Lema de Massey (por qué el salto $n+1-L$ es el mínimo) y el Teorema 7.4.2 (optimalidad).
-      \item Centrarse en el Corolario 7.4.3 y leer en voz alta la contradicción de una línea: si fallara tras $2L$ bits, tendría que crecer a más de $L$, imposible.
-      \item Cerrar con la línea de comprobaciones en Python (256/256 en 8 bits y último fallo $\le 2L-1$ en 300 pruebas para $L=4,8,12,16$). Paso a Persona A.
-    \end{itemize}
+        % Techo L
+        \draw[dashed, okgreen, very thick] (0,1.95) -- (6.0,1.95);
+        \node[left, font=\scriptsize\bfseries, text=okgreen] at (0,1.95) {$L$};
+        \node[above right, font=\scriptsize, text=okgreen] at (0.15,1.97) {techo real ($L_n \le L$)};
+
+        % Marca 2L
+        \draw[dotted, navy] (3.8,0) -- (3.8,2.9);
+        \node[below, font=\scriptsize\bfseries, text=navy] at (3.8,0) {$2L$};
+
+        % Escalera valida antes de 2L
+        \draw[steel, very thick] (0,0) -- (0.7,0) -- (0.7,0.6) -- (1.6,0.6) -- (1.6,1.3) -- (2.8,1.3) -- (2.8,1.95) -- (3.8,1.95);
+        \draw[okgreen, very thick] (3.8,1.95) -- (5.8,1.95);
+        \node[below, font=\scriptsize\bfseries, text=okgreen] at (4.9,1.88) {ya no cambia};
+
+        % Salto imposible si fallara en n >= 2L
+        \draw[->, badred, very thick, dashed] (4.3,1.95) -- (4.3,2.75);
+        \node[fill=badred!12, draw=badred, rounded corners=2pt, font=\scriptsize\bfseries, text=badred, align=center]
+          at (5.05,2.72) {$L_{n+1} \ge L+1$\\¡Imposible!};
+      \end{tikzpicture}
+      \vspace{0.1cm}
+
+      \begin{tcolorbox}[colback=okgreen!8,colframe=okgreen,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt]
+        \scriptsize\color{okgreen!80!black}\textbf{Verificado en Python:} $L_n=n$ en $0\dots 01$ $\cdot$ óptimo en \textbf{256/256} (8 bits) $\cdot$ último fallo siempre $\le \mathbf{2L-1}$.
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{tcolorbox}[colback=softbg,colframe=navy!60,boxrule=0.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,before skip=0pt,after skip=3pt]
+        \scriptsize\raggedright\textbf{Caso extremo:} $0\dots 01$ ($n$ bits) $\Rightarrow L_n = n$.
+      \end{tcolorbox}
+      \begin{tcolorbox}[colback=softbg,colframe=navy!60,boxrule=0.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,before skip=0pt,after skip=3pt]
+        \scriptsize\raggedright\textbf{Lema de Massey:} si falla en $s_n$, todo LFSR válido cumple $L' \ge n+1-L$.
+      \end{tcolorbox}
+      \begin{tcolorbox}[colback=softbg,colframe=navy!60,boxrule=0.5pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,before skip=0pt,after skip=3pt]
+        \scriptsize\raggedright\textbf{Optimalidad:} Berlekamp--Massey devuelve siempre el mínimo $L_n$.
+      \end{tcolorbox}
+      \begin{tcolorbox}[colback=hirow2,colframe=navy,boxrule=0.7pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,before skip=0pt,after skip=0pt]
+        \scriptsize\raggedright\textbf{Corolario ($2L$ bits):} si $n \ge 2L$ fallara, $L_{n+1} \ge 2L+1-L = L+1 > L$.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \note{\scriptsize
+    \textbf{Ángel (\textasciitilde 1 min)} --- \emph{Acción: repasa los 3 puntos, detente en el recuadro azul señalando la desigualdad y acaba en la línea verde.}\\[3pt]
+    «Gracias, Pablo. Ya tenemos el algoritmo, pero para convertirlo en un ataque necesitamos garantías matemáticas de que siempre funciona.\\[2pt]
+    Primero, un caso extremo nos avisa de que un único bit puede disparar la complejidad lineal: una secuencia de todo ceros terminada en un uno tiene complejidad lineal igual a su longitud total. Cuando el algoritmo falla en un paso, el \textbf{Lema de Massey} garantiza que ningún registro válido puede medir menos que el paso actual más uno menos la longitud que llevábamos, y el teorema de \textbf{optimalidad} demuestra que Berlekamp--Massey siempre devuelve la longitud mínima exacta.\\[2pt]
+    Pero el resultado clave es el \textbf{Corolario del doble de la longitud}: si la sucesión viene de un LFSR de longitud ele, tras leer \textbf{dos ele bits} el algoritmo ya no vuelve a cambiar. El motivo es una contradicción muy sencilla: como el registro real mide ele, la complejidad lineal de cualquier tramo inicial nunca puede superar ele; si el algoritmo fallara a partir de dos ele bits, su longitud tendría que saltar al menos a ele más uno, lo cual es imposible.\\[2pt]
+    Lo verificamos en Python: coincide con fuerza bruta en las doscientas cincuenta y seis sucesiones de ocho bits, y sobre cientos de registros aleatorios el último fallo ocurre siempre antes de superar el doble de la longitud del registro. Ahora Luis os lo enseña paso a paso con un ejemplo a mano.»\\[2pt]
+    \emph{Acción: pasa a la diapositiva 11 y cede la palabra a Luis.}
   }
 \end{frame}
 
 % ==============================================================================
 % 11. BLOQUE 7: EJEMPLO A MANO (A)
 % ==============================================================================
-\setorador{Persona A}{colA}
+\setorador{Luis}{colA}
 \begin{frame}{7. Ejemplo a mano: \texttt{100110100100}}
   \begin{columns}[T]
     \begin{column}{0.52\textwidth}
@@ -595,11 +653,11 @@
   \end{columns}
 
   \note{
-    \textbf{Persona A (\textasciitilde 1 min 15 s)}
+    \textbf{Luis (\textasciitilde 1 min 15 s)}
     \begin{itemize}
       \item Ir avanzando los \texttt{\textbackslash pause} al ritmo de los hitos: $n=0$ (primer 1), $n=3$ ($L$ salta a 3), $n=6$ ($L$ salta a 4) y $n=7$ (ejemplo de cancelación $C + D\cdot B$ sin cambiar $L$).
       \item Destacar $n=8$: ya aparece $C(D)=1+D^2+D^5$ con $L=5$; los bits $n=9,10,11$ solo confirman ($d=0$), cumpliendo la cota $2L=10$.
-      \item Dar paso a Persona B para el ataque completo sobre texto ASCII.
+      \item Dar paso a Pablo para el ataque completo sobre texto ASCII.
     \end{itemize}
   }
 \end{frame}
@@ -607,7 +665,7 @@
 % ==============================================================================
 % 12. BLOQUE 8 (1/2): EL ATAQUE COMPLETO - ESQUEMA (B)
 % ==============================================================================
-\setorador{Persona B}{colB}
+\setorador{Pablo}{colB}
 \begin{frame}{8. El ataque completo: escenario y flujo ($L = 16$)}
   \textbf{Escenario:} $C(D) = 1 + D^2 + D^3 + D^5 + D^{16}$ (primitivo, periodo $65\,535$), mensaje ASCII de $53$ caracteres ($424$ bits): \texttt{«Hola, nos vemos manana a las 10 en el punto acordado.»}
   \vspace{0.25cm}
@@ -639,7 +697,7 @@
   \end{minipage}
 
   \note{
-    \textbf{Persona B (\textasciitilde 45 s)}
+    \textbf{Pablo (\textasciitilde 45 s)}
     \begin{itemize}
       \item Presentar el escenario: LFSR primitivo de 16 bits (verificado con periodo $65\,535$) cifrando un mensaje real de 53 caracteres (424 bits).
       \item Seguir los 6 bloques del diagrama: el atacante solo conoce el saludo \texttt{"Hola"} (4 caracteres = 32 bits = $2L$).
@@ -651,7 +709,7 @@
 % ==============================================================================
 % 13. BLOQUE 8 (2/2): CODIGO, SALIDA Y MENOS DE 2L BITS (B)
 % ==============================================================================
-\setorador{Persona B}{colB}
+\setorador{Pablo}{colB}
 \begin{frame}[fragile]{8. El ataque completo: código y umbral de $2L$ bits}
   \begin{columns}[T]
     \begin{column}{0.53\textwidth}
@@ -688,11 +746,11 @@ def atacar(bits_cifrado, bits_llano):
   \end{columns}
 
   \note{
-    \textbf{Persona B (\textasciitilde 45 s)}
+    \textbf{Pablo (\textasciitilde 45 s)}
     \begin{itemize}
       \item Mostrar que todo el ataque cabe en 6 líneas de Python: XOR, \texttt{berlekamp\_massey}, \texttt{lfsr} y XOR final.
       \item Comentar la tabla: con 16--28 bits el polinomio recuperado es erróneo y el texto sale ilegible; en este ejemplo ya acierta con 30 bits, pero sobre 500 claves aleatorias el mínimo oscila entre 21 y 32 (media 31,34) y solo en $2L=32$ el éxito es 100\%.
-      \item Dar paso a Persona C para conclusiones y defensas.
+      \item Dar paso a Ángel para conclusiones y defensas.
     \end{itemize}
   }
 \end{frame}
@@ -700,29 +758,62 @@ def atacar(bits_cifrado, bits_llano):
 % ==============================================================================
 % 14. BLOQUE 9: CONCLUSIONES Y DEFENSAS (C)
 % ==============================================================================
-\setorador{Persona C}{colC}
+\setorador{Ángel}{colC}
 \begin{frame}{9. Conclusiones y defensas}
-  \begin{itemize}\small
-    \item \textbf{Alargar $L$ no protege:} $L=16 \Rightarrow 32$ bits (4 chars); $L=128 \Rightarrow 256$ bits (32 chars).
-    \item \textbf{Generador de Geffe} (combinado no lineal, $L=7,11,13$): sube la complejidad lineal a \textbf{181}, pero $P(z=x_2)=P(z=x_3)=3/4 \Rightarrow$ \textbf{ataque por correlación}: \textbf{10\,365} pruebas frente a \textbf{2\,129\,406\,079} por fuerza bruta.
-    \item \textbf{A5/1 (GSM):} control de reloj, estado de solo 64 bits y diseño secreto $\Rightarrow$ roto.
-    \item \textbf{Alternativa actual (ChaCha20, TLS 1.3):} diseño público ARX (sumas, XOR, rotaciones), estado de 512 bits, nonce único y autenticador (Poly1305).
-  \end{itemize}
-  \vspace{0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{tcolorbox}[colback=badred!6,colframe=badred,boxrule=0.7pt,title=\scriptsize\textbf{1. LFSR solo (ROTO)},left=4pt,right=4pt,top=3pt,bottom=3pt]
+        \scriptsize\raggedright
+        Lineal $\Rightarrow$ Berlekamp--Massey.\\[3pt]
+        $L=16 \to$ \textbf{32 bits} (4 chars)\\
+        $L=128 \to$ \textbf{256 bits} (32 chars)\\[3pt]
+        \emph{Alargar $L$ no protege.}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \begin{tcolorbox}[colback=orange!8,colframe=orange!80!black,boxrule=0.7pt,title=\scriptsize\textbf{2. No lineal débil (ROTOS)},left=4pt,right=4pt,top=3pt,bottom=3pt]
+        \scriptsize\raggedright
+        \textbf{Geffe:} $L=181$, pero $P(z=x_2)=3/4$.\\
+        Correlación: \textbf{10\,365} vs \textbf{2\,129\,406\,079}.\\[3pt]
+        \textbf{A5/1 (GSM):} estado 64 bits y diseño secreto $\Rightarrow$ roto.
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{tcolorbox}[colback=okgreen!7,colframe=okgreen,boxrule=0.7pt,title=\scriptsize\textbf{3. ChaCha20 (SEGURO)},left=4pt,right=4pt,top=3pt,bottom=3pt]
+        \scriptsize\raggedright
+        Diseño público \textbf{ARX}\\
+        (sumas, XOR, rotaciones).\\[3pt]
+        Estado \textbf{512 bits} (TLS 1.3)\\
+        Nonce único + Poly1305.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
   \begin{minipage}{0.70\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.88, transform shape]
+      \node[anchor=east, font=\scriptsize\bfseries, text=navy] at (0,0.42) {Fuerza bruta Geffe:};
+      \fill[badred!65] (0.1,0.22) rectangle (5.4,0.62);
+      \node[right, font=\scriptsize\bfseries, text=badred] at (5.45,0.42) {$2{,}1\cdot 10^9$};
+
+      \node[anchor=east, font=\scriptsize\bfseries, text=navy] at (0,-0.15) {Correlación:};
+      \fill[okgreen!75] (0.1,-0.35) rectangle (0.35,0.05);
+      \node[right, font=\scriptsize\bfseries, text=okgreen!80!black] at (0.45,-0.15) {10\,365 pruebas (200\,000$\times$ menos)};
+    \end{tikzpicture}
+    \vspace{0.18cm}
+
     \begin{tcolorbox}[colback=hirow2,colframe=navy,boxrule=0.9pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
       \centering\normalsize\textbf{\color{navy} Un LFSR solo no sirve para cifrar.}
     \end{tcolorbox}
   \end{minipage}
 
-  \note{
-    \textbf{Persona C (\textasciitilde 1 min)}
-    \begin{itemize}
-      \item Subrayar que aumentar $L$ no arregla la linealidad: el coste crece solo linealmente.
-      \item Explicar el matiz de Geffe: la complejidad lineal alta (181) es necesaria pero no suficiente, porque el sesgo $3/4$ permite romper cada LFSR por separado en $10\,365$ pruebas.
-      \item Mencionar A5/1 (lección de Kerckhoffs y estado pequeño) y ChaCha20 como estándar moderno.
-      \item Cerrar con fuerza leyendo el recuadro: «Un LFSR solo no sirve para cifrar.»
-    \end{itemize}
+  \note{\scriptsize
+    \textbf{Ángel (\textasciitilde 1 min 5 s)} --- \emph{Acción: ve señalando cada bloque (longitud, Geffe, A5/1, ChaCha20); pausa antes del recuadro final.}\\[3pt]
+    «Como acaba de demostrar Pablo, para un LFSR de dieciséis bits bastan treinta y dos bits conocidos ---solo cuatro letras--- para descifrar todo el mensaje. Y \textbf{alargar el registro no arregla el problema}: con ciento veintiocho bits bastarían doscientos cincuenta y seis bits, es decir, treinta y dos caracteres.\\[2pt]
+    La solución es romper la linealidad combinando registros de forma no lineal. Pero ojo: subir la complejidad lineal es necesario, no suficiente. El \textbf{generador de Geffe}, combinando tres registros, dispara la complejidad lineal a ciento ochenta y uno; sin embargo, su salida coincide con el segundo y el tercer registro tres de cada cuatro veces. Con nuestro código aprovechamos ese sesgo en un \textbf{ataque por correlación} y rompemos cada registro por separado en solo \textbf{diez mil trescientas sesenta y cinco pruebas}, frente a más de \textbf{dos mil cien millones} por fuerza bruta.\\[2pt]
+    Algo parecido ocurrió en el mundo real con \textbf{A5/1}, el cifrado de la telefonía GSM: se mantuvo en secreto, tenía un estado de solo sesenta y cuatro bits y acabó roto. Por eso hoy se usan cifrados públicos como \textbf{ChaCha20}, presente en TLS uno punto tres, que mezcla sumas, XOR y rotaciones sobre un estado de quinientos doce bits y se combina con un autenticador.\\[2pt]
+    \emph{(pausa breve)} Así que la conclusión del trabajo queda clara: \textbf{un LFSR solo no sirve para cifrar}.»\\[2pt]
+    \emph{Acción: pasa a la diapositiva 15 para el cierre.}
   }
 \end{frame}
 
@@ -747,8 +838,7 @@ def atacar(bits_cifrado, bits_llano):
       \item A. Biryukov, A. Shamir, D. Wagner, \emph{Real Time Cryptanalysis of A5/1}, 2000; D.\,J. Bernstein, \emph{ChaCha20}, RFC 8439.
     \end{itemize}
     \vspace{0.1cm}
-    %TODO: añadir correos o nombres reales de los integrantes
-    {\scriptsize\color{gray} [Nombre A] $\cdot$ [Nombre B] $\cdot$ [Nombre C] --- Gracias por vuestra atención.}
+    {\scriptsize\color{gray} Luis Pérez Velasco $\cdot$ Pablo Ordóñez Gómez $\cdot$ Ángel Moreno Expósito --- Gracias por vuestra atención.}
   \end{minipage}
 
   \note{

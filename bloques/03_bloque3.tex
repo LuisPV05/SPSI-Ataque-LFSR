@@ -6,7 +6,7 @@ Un LFSR de longitud $L$ con polinomio de conexión $C(D)=1+c_1D+\dots+c_LD^L$ ($
 
 \subsection{El periodo y el estado nulo}
 
-\begin{lema}[Lema 7.3.1 de los apuntes]
+\begin{lema}[Cota del periodo y estado nulo]
 Sea un LFSR de longitud $L$ con $c_L=1$. Su sucesión es periódica. Si el estado inicial es nulo, la sucesión es nula; si no lo es, ningún estado posterior es nulo y el periodo es, como mucho, $2^L-1$.
 \end{lema}
 
@@ -18,11 +18,11 @@ Sea un LFSR de longitud $L$ con $c_L=1$. Su sucesión es periódica. Si el estad
 Un polinomio $C(D)$ de grado $L$ es \emph{primitivo} si es irreducible y el menor $t\ge1$ tal que $C(D)$ divide a $1+D^t$ es $t=2^L-1$.
 \end{definicion}
 
-\begin{teorema}[Teorema 7.3.6 de los apuntes]
+\begin{teorema}[Caracterización del periodo máximo]
 Para un LFSR de longitud $L$ con $c_L=1$ son equivalentes: (1) el periodo es $2^L-1$ desde todo estado inicial no nulo; (2) el periodo es $2^L-1$ desde algún estado inicial; (3) $C(D)$ es primitivo.
 \end{teorema}
 
-Una sucesión de periodo máximo se llama \emph{m-sucesión}. Alcanzarlo depende solo de $C(D)$, como muestra la Tabla~\ref{tab:primitivos} al probar con el programa los tres polinomios de grado 4 desde \emph{todos} los estados no nulos: con $1+D^2+D^4$, desde $1000$ sale $100010100010\dots$ (periodo 6) y desde $1101$ sale $110110110110\dots$ (periodo 3); el segundo es irreducible pero divide a $1+D^5$ (periodo 5), probando que \emph{irreducible no basta}. Para $L=16$ se toma un polinomio primitivo tabulado (Observación 7.3.1), obteniendo periodo $2^{16}-1=65535$.
+Una sucesión de periodo máximo se llama \emph{m-sucesión}. Alcanzarlo depende solo de $C(D)$, como muestra la Tabla~\ref{tab:primitivos} al probar con el programa los tres polinomios de grado 4 desde \emph{todos} los estados no nulos: con $1+D^2+D^4$, desde $1000$ sale $100010100010\dots$ (periodo 6) y desde $1101$ sale $110110110110\dots$ (periodo 3); el segundo es irreducible pero divide a $1+D^5$ (periodo 5), probando que \emph{irreducible no basta}. Para $L=16$ se toma un polinomio primitivo de tablas estándar, obteniendo periodo $2^{16}-1=65535$.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -41,9 +41,9 @@ $1+D+D^4$ & \textbf{primitivo} & \textbf{15} \\
 
 \subsection{Propiedades de una m-sucesión y postulados de Golomb}
 
-Por el Teorema 7.3.2, toda m-sucesión de longitud $L\ge2$ y periodo $N=2^L-1$ cumple: \textbf{(1)} cada bloque no nulo de $L$ bits aparece exactamente una vez por periodo; \textbf{(2)} contiene $2^{L-1}$ unos y $2^{L-1}-1$ ceros; \textbf{(3)} su suma ($\xor$) con un desplazamiento suyo es otro desplazamiento de la sucesión; y \textbf{(4)} la distancia de Hamming entre un periodo y cualquier desplazamiento circular es $2^{L-1}$.
+Toda m-sucesión de longitud $L\ge2$ y periodo $N=2^L-1$ cumple: \textbf{(1)} cada bloque no nulo de $L$ bits aparece exactamente una vez por periodo; \textbf{(2)} contiene $2^{L-1}$ unos y $2^{L-1}-1$ ceros; \textbf{(3)} su suma ($\xor$) con un desplazamiento suyo es otro desplazamiento de la sucesión; y \textbf{(4)} la distancia de Hamming entre un periodo y cualquier desplazamiento circular es $2^{L-1}$.
 
-Así, toda m-sucesión cumple los \textbf{tres postulados de Golomb} de pseudoaleatoriedad (siendo una \emph{racha} un tramo máximo de bits iguales en lectura circular): \textbf{G1.} unos y ceros difieren a lo sumo en 1; \textbf{G2.} si hay $R$ rachas, para cada $j\ge1$ con $2^j\le R$ hay al menos $R/2^j$ rachas de longitud $j$, repartidas por igual entre unos y ceros (salvo, a lo sumo, una); \textbf{G3.} la distancia de Hamming con cualquier desplazamiento circular es constante. El Teorema 7.3.3 prueba que una m-sucesión tiene $2^{L-1}$ rachas: $2^{L-j-2}$ de unos y otras tantas de ceros de longitud $j$ ($1\le j\le L-2$), una de ceros de longitud $L-1$ y una de unos de longitud $L$. Para $L=4$ ($100011110101100$), el programa verifica 8 unos y 7 ceros (G1), periodo 15 desde los 15 estados no nulos, 15 bloques distintos sin $0000$, distancia de Hamming igual a $8=2^3$ en los 14 desplazamientos (G3) y las 8 rachas de la Tabla~\ref{tab:rachas} y la Figura~\ref{fig:rachas} (G2).
+Así, toda m-sucesión cumple los \textbf{tres postulados de Golomb} de pseudoaleatoriedad (siendo una \emph{racha} un tramo máximo de bits iguales en lectura circular): \textbf{G1.} unos y ceros difieren a lo sumo en 1; \textbf{G2.} si hay $R$ rachas, para cada $j\ge1$ con $2^j\le R$ hay al menos $R/2^j$ rachas de longitud $j$, repartidas por igual entre unos y ceros (salvo, a lo sumo, una); \textbf{G3.} la distancia de Hamming con cualquier desplazamiento circular es constante. Además, una m-sucesión tiene $2^{L-1}$ rachas: $2^{L-j-2}$ de unos y otras tantas de ceros de longitud $j$ ($1\le j\le L-2$), una de ceros de longitud $L-1$ y una de unos de longitud $L$. Para $L=4$ ($100011110101100$), el programa verifica 8 unos y 7 ceros (G1), periodo 15 desde los 15 estados no nulos, 15 bloques distintos sin $0000$, distancia de Hamming igual a $8=2^3$ en los 14 desplazamientos (G3) y las 8 rachas de la Tabla~\ref{tab:rachas} y la Figura~\ref{fig:rachas} (G2).
 
 \begin{table}[H]
 \centering\footnotesize

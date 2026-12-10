@@ -43,11 +43,11 @@ def minimo_por_fuerza_bruta(s):
                 return L
 
 if __name__ == "__main__":
-    print("== 1. Ejemplo 7.4.1: 0...01 de n bits ==")
+    print("== 1. Caso extremo: 0...01 de n bits ==")
     print("n   :", list(range(1, 11)))
     print("L_n :", [berlekamp_massey([0] * (n - 1) + [1])[0] for n in range(1, 11)])
 
-    print("\n== 2. Optimalidad (Teorema 7.4.2): B-M frente a fuerza bruta ==")
+    print("\n== 2. Optimalidad: B-M frente a fuerza bruta ==")
     for n in (6, 8):
         total = ok = 0
         for s in product([0, 1], repeat=n):
@@ -70,7 +70,7 @@ if __name__ == "__main__":
     print("Cumplen la cota L_(n+1) >= n+1-L_n:", cumplen)
     print("Cumplen L_(n+1) = max(L_n, n+1-L_n):", exactos)
 
-    print("\n== 4. Corolario 7.4.3: ultimo fallo antes del bit 2L ==")
+    print("\n== 4. Corolario de los 2L bits: ultimo fallo antes del bit 2L ==")
     print(" L | pruebas | ultimo fallo (max) | cota 2L-1 | L final <= L")
     random.seed(2)
     for L in (4, 8, 12, 16):
