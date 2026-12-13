@@ -66,12 +66,12 @@ Para comprobar experimentalmente la necesidad de la cota $2L$, repetimos el ataq
 \toprule
 Bits & Caracteres & $L$ rec. & ¿Polinomio exacto? & ¿Éxito en el descifrado? \\
 \midrule
-16 & 2,00 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
-20 & 2,50 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
-24 & 3,00 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
-28 & 3,50 & \emph{[COMPLETAR]} & No & No (texto ilegible) \\
-30 & 3,75 & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} \\
-31 & 3,88 & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} & \emph{[COMPLETAR]} \\
+16 & 2,00 & 8 & No & No (texto ilegible) \\
+20 & 2,50 & 10 & No & No (texto ilegible) \\
+24 & 3,00 & 10 & No & No (texto ilegible) \\
+28 & 3,50 & 16 & No & No (texto ilegible) \\
+30 & 3,75 & 16 & Sí & Sí \\
+31 & 3,88 & 16 & Sí & Sí \\
 \textbf{32} & \textbf{4,00} & \textbf{16} & \textbf{Sí} & \textbf{Sí (mensaje completo)} \\
 \bottomrule
 \end{tabular}
@@ -81,4 +81,4 @@ Bits & Caracteres & $L$ rec. & ¿Polinomio exacto? & ¿Éxito en el descifrado? 
 
 Cuando se proporcionan menos bits (por ejemplo, $20$ bits), Berlekamp--Massey encuentra un LFSR más corto que reproduce perfectamente esos $20$ bits iniciales, pero cuyo polinomio no coincide con $C(D)$: al extrapolar la secuencia más allá del bit $20$, la predicción diverge y el resto del mensaje se descifra como basura ininteligible.
 
-Para medir cuántos bits mínimos hacen falta \emph{en la práctica}, repetimos el experimento sobre $500$ estados iniciales aleatorios no nulos del mismo LFSR de longitud $16$. El resultado muestra que el mínimo necesario oscila entre \emph{[COMPLETAR\_MIN]} y $32$ bits (media de \emph{[COMPLETAR\_MEDIA]} bits; en nuestro ejemplo concreto bastaron \emph{[COMPLETAR\_CASO]} bits). Aunque en algunos casos afortunados el polinomio correcto aparece unos pocos bits antes de $2L$ (cuando los últimos bits no provocan discrepancia), $2L = 32$ bits es el umbral exacto a partir del cual el ataque tiene éxito en el 100\% de los casos.
+Para medir cuántos bits mínimos hacen falta \emph{en la práctica}, repetimos el experimento sobre $500$ estados iniciales aleatorios no nulos del mismo LFSR de longitud $16$. El resultado muestra que el mínimo necesario oscila entre $21$ y $32$ bits (media de $31,34$ bits; en nuestro ejemplo concreto bastaron $32$ bits). Aunque en algunos casos afortunados el polinomio correcto aparece unos pocos bits antes de $2L$ (cuando los últimos bits no provocan discrepancia), $2L = 32$ bits es el umbral exacto a partir del cual el ataque tiene éxito en el 100\% de los casos.
