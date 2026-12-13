@@ -349,7 +349,7 @@
   \end{columns}
 
   \note{\footnotesize
-    \textbf{Ángel (\textasciitilde 50 s)} --- \emph{Acción: señala los dos puntos de arriba y recorre las 3 filas de la tabla hasta la azul.}\\[4pt]
+    \textbf{Ángel (\textasciitilde 50 s)} --- \emph{Acción: señala el diagrama de estados a la izquierda (cero aislado y ciclo de 15) y recorre las 3 filas de la tabla hasta la azul.}\\[4pt]
     «Gracias, Pablo. Ahora que sabemos cómo funciona un LFSR, la pregunta es: ¿por qué durante años pareció un buen generador de secuencia cifrante?\\[3pt]
     Primero, por su periodo. Como el último coeficiente del polinomio es uno, el paso entre estados es reversible: el estado todo ceros nunca se alcanza desde un estado no nulo, así que el periodo máximo posible es dos elevado a la longitud del registro menos uno.\\[3pt]
     Pero no sirve cualquier polinomio: solo alcanzamos ese periodo máximo desde cualquier estado no nulo si el polinomio de conexión es \textbf{primitivo}. Con nuestro código comprobamos tres polinomios de grado cuatro desde todos los estados iniciales: el reducible solo da periodos tres y seis; el irreducible no primitivo da periodo cinco porque divide a uno más D a la quinta; y únicamente el primitivo, uno más D más D a la cuarta, alcanza los quince bits. Para longitud dieciséis, esto ya supone un periodo de sesenta y cinco mil quinientos treinta y cinco bits.»\\[3pt]
@@ -424,9 +424,9 @@
   \end{minipage}
 
   \note{\footnotesize
-    \textbf{Ángel (\textasciitilde 50 s)} --- \emph{Acción: señala G1, G2, G3, la tabla de rachas y el diagrama de colores; pausa antes de la frase roja.}\\[4pt]
+    \textbf{Ángel (\textasciitilde 50 s)} --- \emph{Acción: señala las 3 tarjetas (G1, G2, G3) y el diagrama de colores; pausa antes de la frase roja.}\\[4pt]
     «Cuando el polinomio es primitivo obtenemos una \emph{m-sucesión}, y lo sorprendente es que cumple los \textbf{tres postulados de Golomb} para parecer aleatoria.\\[3pt]
-    Lo comprobamos con código en nuestro periodo de quince bits: primero, equilibrio, hay ocho unos y siete ceros; segundo, rachas, como veis en la tabla y en el diagrama de colores, hay ocho rachas circulares ---la mitad de longitud uno, la cuarta parte de longitud dos--- exactamente lo que exige el segundo postulado; y tercero, autocorrelación constante: la distancia de Hamming con cualquiera de sus catorce desplazamientos es siempre ocho.\\[3pt]
+    Lo comprobamos con código en nuestro periodo de quince bits: primero, equilibrio, hay ocho unos y siete ceros; segundo, rachas, como veis en la gráfica de barras y en el diagrama de colores, hay ocho rachas circulares ---la mitad de longitud uno, la cuarta parte de longitud dos--- exactamente lo que exige el segundo postulado; y tercero, autocorrelación constante: la distancia de Hamming con cualquiera de sus catorce desplazamientos es siempre ocho.\\[3pt]
     En resumen: si le pasamos pruebas estadísticas a un LFSR primitivo, las aprueba todas. \emph{(pausa breve)} Pero \textbf{parece aleatorio, y eso no basta}. Luis os explica ahora dónde está su debilidad.»\\[3pt]
     \emph{Acción: pasa a la diapositiva 7 y cede la palabra a Luis.}
   }
@@ -604,7 +604,7 @@
   \end{columns}
 
   \note{\scriptsize
-    \textbf{Ángel (\textasciitilde 1 min)} --- \emph{Acción: repasa los 3 puntos, detente en el recuadro azul señalando la desigualdad y acaba en la línea verde.}\\[3pt]
+    \textbf{Ángel (\textasciitilde 1 min)} --- \emph{Acción: repasa las 3 tarjetas grises, detente en la tarjeta azul y señala en la gráfica el umbral $2L$ y el salto rojo «¡Imposible!», acabando en el recuadro verde.}\\[3pt]
     «Gracias, Pablo. Ya tenemos el algoritmo, pero para convertirlo en un ataque necesitamos garantías matemáticas de que siempre funciona.\\[2pt]
     Primero, un caso extremo nos avisa de que un único bit puede disparar la complejidad lineal: una secuencia de todo ceros terminada en un uno tiene complejidad lineal igual a su longitud total. Cuando el algoritmo falla en un paso, el \textbf{Lema de Massey} garantiza que ningún registro válido puede medir menos que el paso actual más uno menos la longitud que llevábamos, y el teorema de \textbf{optimalidad} demuestra que Berlekamp--Massey siempre devuelve la longitud mínima exacta.\\[2pt]
     Pero el resultado clave es el \textbf{Corolario del doble de la longitud}: si la sucesión viene de un LFSR de longitud ele, tras leer \textbf{dos ele bits} el algoritmo ya no vuelve a cambiar. El motivo es una contradicción muy sencilla: como el registro real mide ele, la complejidad lineal de cualquier tramo inicial nunca puede superar ele; si el algoritmo fallara a partir de dos ele bits, su longitud tendría que saltar al menos a ele más uno, lo cual es imposible.\\[2pt]
@@ -808,7 +808,7 @@ def atacar(bits_cifrado, bits_llano):
   \end{minipage}
 
   \note{\scriptsize
-    \textbf{Ángel (\textasciitilde 1 min 5 s)} --- \emph{Acción: ve señalando cada bloque (longitud, Geffe, A5/1, ChaCha20); pausa antes del recuadro final.}\\[3pt]
+    \textbf{Ángel (\textasciitilde 1 min 5 s)} --- \emph{Acción: recorre las 3 tarjetas (roja, naranja y verde), señala la gráfica de barras de Geffe y haz una pausa antes del recuadro azul final.}\\[3pt]
     «Como acaba de demostrar Pablo, para un LFSR de dieciséis bits bastan treinta y dos bits conocidos ---solo cuatro letras--- para descifrar todo el mensaje. Y \textbf{alargar el registro no arregla el problema}: con ciento veintiocho bits bastarían doscientos cincuenta y seis bits, es decir, treinta y dos caracteres.\\[2pt]
     La solución es romper la linealidad combinando registros de forma no lineal. Pero ojo: subir la complejidad lineal es necesario, no suficiente. El \textbf{generador de Geffe}, combinando tres registros, dispara la complejidad lineal a ciento ochenta y uno; sin embargo, su salida coincide con el segundo y el tercer registro tres de cada cuatro veces. Con nuestro código aprovechamos ese sesgo en un \textbf{ataque por correlación} y rompemos cada registro por separado en solo \textbf{diez mil trescientas sesenta y cinco pruebas}, frente a más de \textbf{dos mil cien millones} por fuerza bruta.\\[2pt]
     Algo parecido ocurrió en el mundo real con \textbf{A5/1}, el cifrado de la telefonía GSM: se mantuvo en secreto, tenía un estado de solo sesenta y cuatro bits y acabó roto. Por eso hoy se usan cifrados públicos como \textbf{ChaCha20}, presente en TLS uno punto tres, que mezcla sumas, XOR y rotaciones sobre un estado de quinientos doce bits y se combina con un autenticador.\\[2pt]
